@@ -1273,12 +1273,9 @@ function construirCardsSituacao(movidosSet = null) {
 
     const timeClass = `status-card-time ${proc.statusNivel === "critical" ? "critical" : proc.statusNivel === "warning" ? "warning" : ""}`;
     const nomeEtapa = ETAPAS_INFO[proc.etapaAtual]?.nome || `Etapa ${proc.etapaAtual}`;
-    const progresso = Math.max(
-      0.05,
-      gsapMotion.normalizarEtapa
-        ? gsapMotion.normalizarEtapa(proc.etapaAtual)
-        : proc.etapaAtual / COLUNAS_STEPS.length
-    );
+    const progressoRatio = Math.min(1, Math.max(0, proc.etapaAtual / COLUNAS_STEPS.length));
+    const percentual = Math.round(progressoRatio * 100);
+    const progresso = Math.max(0.05, progressoRatio);
 
     const notaHtml = proc.ultimaNota
       ? `
@@ -1323,8 +1320,11 @@ function construirCardsSituacao(movidosSet = null) {
         <div class="status-card-resp">
           ${escaparHtml(textoSetorAnalise)}
         </div>
-        <div class="status-card-progress" aria-hidden="true">
-          <div class="status-card-progress-fill" style="background-color: ${proc.corBox}; transform: scaleX(${progresso.toFixed(3)});"></div>
+        <div class="status-card-progress-row" aria-label="Andamento do processo: ${percentual}%">
+          <div class="status-card-progress" aria-hidden="true">
+            <div class="status-card-progress-fill" style="background-color: ${proc.corBox}; transform: scaleX(${progresso.toFixed(3)});"></div>
+          </div>
+          <span class="status-card-progress-pct">${percentual}%</span>
         </div>
         ${notaHtml}
         <div class="status-card-actions">

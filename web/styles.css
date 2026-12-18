@@ -755,13 +755,29 @@ html:not(.has-gsap) .f1-car-wrapper:hover {
   background: var(--color-surface-sand-deep);
 }
 
-.status-card-progress {
+.status-card-progress-row {
   margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-card-progress {
+  flex: 1;
+  max-width: 72%;
   height: 4px;
-  width: 100%;
   border-radius: var(--radius-pill);
   background: rgba(0, 0, 0, 0.09);
   overflow: hidden;
+}
+
+.status-card-progress-pct {
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .status-card-progress-fill {
