@@ -48,24 +48,24 @@ const ROTULOS_TIPO_MOVIMENTO = {
   SUITE:               "Consulta SUITE",
 };
 
-// Carga padrão dos 16 processos (com NUP = atualização automática via SUITE; sem NUP = atualização manual)
+// Carga padrão dos 16 processos (paleta derivada do Manual de Identidade Visual SESA/CE 2023–2026)
 let PROCESSOS = [
-  { num: 1,  sigla: "HUC",  titulo: "Aditivo de supressão do HUC",         nup: "24001.074236/2026-88",  etapaAtual: 9,  unidadeAtual: "SESA/COCGE",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#1d24e8", corCarro: "#1d24e8", corCarroSec: "#60a5fa", ultimaNota: null },
-  { num: 2,  sigla: "UPAs", titulo: "Aditivo de supressão UPAs",           nup: "24001.095818/2026-06",  etapaAtual: 12, unidadeAtual: "SESA/SEAFI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#06b6d4", corCarro: "#22d3ee", corCarroSec: "#a5f3fc", ultimaNota: null },
-  { num: 3,  sigla: "HGWA", titulo: "Aditivo de supressão HGWA",           nup: "24001.095810/2026-31",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#65c41f", corCarro: "#65c41f", corCarroSec: "#bef264", ultimaNota: null },
-  { num: 4,  sigla: "HRVJ", titulo: "Aditivo de aporte HRVJ",              nup: "24001.097527/2026-44",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#f95716", corCarro: "#f95716", corCarroSec: "#fdba74", ultimaNota: null },
-  { num: 5,  sigla: "HRSC", titulo: "Aditivo de aporte HRSC",              nup: "24001.097257/2026-71",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#a81884", corCarro: "#a81884", corCarroSec: "#f0abfc", ultimaNota: null },
-  { num: 6,  sigla: "HRN",  titulo: "Aditivo de aporte HRN",               nup: "24001.097269/2026-04",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#f5a614", corCarro: "#f5a614", corCarroSec: "#fde047", ultimaNota: null },
-  { num: 7,  sigla: "HRC",  titulo: "Aditivo de aporte HRC",               nup: "24001.097647/2026-41",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#f59e0b", corCarro: "#f59e0b", corCarroSec: "#fde68a", ultimaNota: null },
-  { num: 8,  sigla: "HRVJ", titulo: "Aditivo de prorrogação HRVJ",         nup: "24001.103592/2026-16",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 15m",    statusNivel: "warning",  corBox: "#e11d1d", corCarro: "#e11d1d", corCarroSec: "#fca5a5", ultimaNota: null },
-  { num: 9,  sigla: "HRSC", titulo: "Aditivo de prorrogação HRSC",         nup: "24001.104383/2026-90",  etapaAtual: 1,  unidadeAtual: "Superintendência", permanencia: "02 dias 18h 03m",    statusNivel: "normal",   corBox: "#1d24e8", corCarro: "#1d24e8", corCarroSec: "#60a5fa", ultimaNota: null },
-  { num: 10, sigla: "HRN",  titulo: "Aditivo de prorrogação HRN",          nup: "24001.103372/2026-92",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 10m",    statusNivel: "warning",  corBox: "#0f3d1e", corCarro: "#0f3d1e", corCarroSec: "#4ade80", ultimaNota: null },
-  { num: 11, sigla: "UPAs", titulo: "Aditivo de prorrogação UPAs",         nup: "24001.102427/2026-47",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 00h 59m",    statusNivel: "critical", corBox: "#e11d68", corCarro: "#e11d68", corCarroSec: "#f9a8d4", ultimaNota: null },
-  { num: 12, sigla: "CCC",  titulo: "Aditivo de prorrogação CCC",          nup: "24001.102426/2026-01",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 01h 03m",    statusNivel: "critical", corBox: "#1e3a8a", corCarro: "#1e3a8a", corCarroSec: "#93c5fd", ultimaNota: null },
-  { num: 13, sigla: "HELV", titulo: "Aditivo de prorrogação HELV",         nup: "24001.102424/2026-11",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 01h 00m",    statusNivel: "critical", corBox: "#6d28d9", corCarro: "#6d28d9", corCarroSec: "#c4b5fd", ultimaNota: null },
-  { num: 14, sigla: "HGWA", titulo: "Aditivo de prorrogação HGWA",         nup: "24001.101977/2026-49",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "09 dias 14h 54m",    statusNivel: "critical", corBox: "#eab308", corCarro: "#eab308", corCarroSec: "#fef08a", ultimaNota: null },
-  { num: 15, sigla: "HRC",  titulo: "Aditivo de prorrogação HRC",          nup: "24001.102890/2026-99",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 11m",    statusNivel: "warning",  corBox: "#0284c7", corCarro: "#0284c7", corCarroSec: "#7dd3fc", ultimaNota: null },
-  { num: 16, sigla: "HELV", titulo: "Aditivo de alteração de perfil HELV", nup: "",                      etapaAtual: 18, unidadeAtual: "SESA/SEAFI",       permanencia: "Atualização manual", statusNivel: "normal",   corBox: "#9333ea", corCarro: "#9333ea", corCarroSec: "#d8b4fe", ultimaNota: null },
+  { num: 1,  sigla: "HUC",  titulo: "Aditivo de supressão do HUC",         nup: "24001.074236/2026-88",  etapaAtual: 9,  unidadeAtual: "SESA/COCGE",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#008241", corCarro: "#008241", corCarroSec: "#45b16e", ultimaNota: null },
+  { num: 2,  sigla: "UPAs", titulo: "Aditivo de supressão UPAs",           nup: "24001.095818/2026-06",  etapaAtual: 12, unidadeAtual: "SESA/SEAFI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#1c7e8c", corCarro: "#4ec6e0", corCarroSec: "#87d1e6", ultimaNota: null },
+  { num: 3,  sigla: "HGWA", titulo: "Aditivo de supressão HGWA",           nup: "24001.095810/2026-31",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#26a737", corCarro: "#26a737", corCarroSec: "#5db12f", ultimaNota: null },
+  { num: 4,  sigla: "HRVJ", titulo: "Aditivo de aporte HRVJ",              nup: "24001.097527/2026-44",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#e06a0c", corCarro: "#f59c00", corCarroSec: "#fccf05", ultimaNota: null },
+  { num: 5,  sigla: "HRSC", titulo: "Aditivo de aporte HRSC",              nup: "24001.097257/2026-71",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#2a7050", corCarro: "#45b16e", corCarroSec: "#87d1e6", ultimaNota: null },
+  { num: 6,  sigla: "HRN",  titulo: "Aditivo de aporte HRN",               nup: "24001.097269/2026-04",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#b87400", corCarro: "#e4a500", corCarroSec: "#fccf05", ultimaNota: null },
+  { num: 7,  sigla: "HRC",  titulo: "Aditivo de aporte HRC",               nup: "24001.097647/2026-41",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#d95b00", corCarro: "#e94f0e", corCarroSec: "#f59c00", ultimaNota: null },
+  { num: 8,  sigla: "HRVJ", titulo: "Aditivo de prorrogação HRVJ",         nup: "24001.103592/2026-16",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 15m",    statusNivel: "warning",  corBox: "#c73d06", corCarro: "#e94f0e", corCarroSec: "#e1b77e", ultimaNota: null },
+  { num: 9,  sigla: "HRSC", titulo: "Aditivo de prorrogação HRSC",         nup: "24001.104383/2026-90",  etapaAtual: 1,  unidadeAtual: "Superintendência", permanencia: "02 dias 18h 03m",    statusNivel: "normal",   corBox: "#2a7050", corCarro: "#45b16e", corCarroSec: "#87d1e6", ultimaNota: null },
+  { num: 10, sigla: "HRN",  titulo: "Aditivo de prorrogação HRN",          nup: "24001.103372/2026-92",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 10m",    statusNivel: "warning",  corBox: "#1b7a68", corCarro: "#2db39e", corCarroSec: "#4ec6e0", ultimaNota: null },
+  { num: 11, sigla: "UPAs", titulo: "Aditivo de prorrogação UPAs",         nup: "24001.102427/2026-47",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 00h 59m",    statusNivel: "critical", corBox: "#9e5c2b", corCarro: "#c68b66", corCarroSec: "#f1e4b2", ultimaNota: null },
+  { num: 12, sigla: "CCC",  titulo: "Aditivo de prorrogação CCC",          nup: "24001.102426/2026-01",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 01h 03m",    statusNivel: "critical", corBox: "#198798", corCarro: "#56a7b2", corCarroSec: "#87d1e6", ultimaNota: null },
+  { num: 13, sigla: "HELV", titulo: "Aditivo de prorrogação HELV",         nup: "24001.102424/2026-11",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 01h 00m",    statusNivel: "critical", corBox: "#457d1f", corCarro: "#5db12f", corCarroSec: "#fccf05", ultimaNota: null },
+  { num: 14, sigla: "HGWA", titulo: "Aditivo de prorrogação HGWA",         nup: "24001.101977/2026-49",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "09 dias 14h 54m",    statusNivel: "critical", corBox: "#a66800", corCarro: "#fccf05", corCarroSec: "#f1e4b2", ultimaNota: null },
+  { num: 15, sigla: "HRC",  titulo: "Aditivo de prorrogação HRC",          nup: "24001.102890/2026-99",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 11m",    statusNivel: "warning",  corBox: "#0e8a42", corCarro: "#0ab14b", corCarroSec: "#4ec6e0", ultimaNota: null },
+  { num: 16, sigla: "HELV", titulo: "Aditivo de alteração de perfil HELV", nup: "",                      etapaAtual: 18, unidadeAtual: "SESA/SEAFI",       permanencia: "Atualização manual", statusNivel: "normal",   corBox: "#7d6230", corCarro: "#be9b5f", corCarroSec: "#f1e4b2", ultimaNota: null },
 ];
 
 let historicoLocal = [];
@@ -159,7 +159,7 @@ function executarIntroTimeline() {
   gsapMotion.introExecutada = true;
 
   const headerPills = gsap.utils.toArray(".brand-pills .pill-label");
-  const headerTexts = gsap.utils.toArray(".page-title, .page-subtitle");
+  const headerTexts = gsap.utils.toArray(".page-subtitle, .ohako-kpi");
   const headerBtns = gsap.utils.toArray(".header-actions .btn");
   const cards = gsap.utils.toArray("#statusCardsContainer .status-card");
 
@@ -257,19 +257,23 @@ function animarVarreduraEtapas() {
     },
   });
 
+  const cs = getComputedStyle(document.documentElement);
+  const baseBg = cs.getPropertyValue("--track-step-bg").trim() || "#e4e0ce";
+  const baseFg = cs.getPropertyValue("--track-step-fg").trim() || "#1b221d";
+
   const baseVars = {
-    backgroundColor: "#1a1a1a",
-    color: "#ffffff",
+    backgroundColor: baseBg,
+    color: baseFg,
     scale: 1,
   };
 
-  // Ida: 1 -> 21 piscando em sequência (preto -> amarelo -> preto)
+  // Ida: 1 -> 21 piscando em sequência (base do tema -> Verde Ceará -> base do tema)
   tl.fromTo(
     stepNums,
     baseVars,
     {
-      backgroundColor: "#ffff23",
-      color: "#000000",
+      backgroundColor: "#26a737",
+      color: "#07160d",
       scale: 1.06,
       duration: 0.09,
       ease: "power2.out",
@@ -286,8 +290,8 @@ function animarVarreduraEtapas() {
     stepNums.slice(0, -1).reverse(),
     baseVars,
     {
-      backgroundColor: "#ffff23",
-      color: "#000000",
+      backgroundColor: "#26a737",
+      color: "#07160d",
       scale: 1.06,
       duration: 0.09,
       ease: "power2.out",
@@ -1097,19 +1101,19 @@ async function moverDireto(procNum, novaEtapa, tipoMov, just = "") {
 function gerarSvgCarroF1(numero, corPrimaria, corSecundaria) {
   return `
     <svg class="car-svg" viewBox="0 0 100 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="2" y="4" width="7" height="24" rx="2" fill="${corPrimaria}" stroke="#000000" stroke-width="1.5"/>
-      <path d="M 6 12 L 18 20 L 18 25 L 6 20 Z" fill="${corPrimaria}" stroke="#000000" stroke-width="1.2"/>
-      <rect x="1" y="2" width="14" height="4.5" rx="1.5" fill="${corPrimaria}" stroke="#000000" stroke-width="1.5"/>
-      <path d="M 12 28 L 22 28 C 26 22, 32 16, 42 16 L 55 18 C 66 22, 78 28, 88 32 L 96 34 L 96 38 L 84 38 C 82 32, 72 32, 70 38 L 32 38 C 30 30, 16 30, 14 38 L 10 38 Z" fill="${corPrimaria}" stroke="#000000" stroke-width="1.8" />
-      <ellipse cx="46" cy="24" rx="13" ry="8.5" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
-      <text x="46" y="28" font-family="'Space Grotesk', Arial, sans-serif" font-weight="700" font-size="${String(numero).length > 1 ? "10.5" : "12"}" fill="#000000" text-anchor="middle">${numero}</text>
-      <path d="M 40 16 L 46 8 L 52 16 Z" fill="${corSecundaria}" stroke="#000000" stroke-width="1"/>
-      <path d="M 88 32 L 98 34 L 98 39 L 88 38 Z" fill="${corPrimaria}" stroke="#000000" stroke-width="1.2"/>
-      <rect x="94" y="32" width="5" height="8" rx="1.5" fill="${corSecundaria}" stroke="#000000" stroke-width="1"/>
-      <circle cx="23" cy="35" r="10" fill="#1e293b" stroke="#000000" stroke-width="2"/>
-      <circle cx="23" cy="35" r="5" fill="#dfdece" stroke="#000000" stroke-width="1.5"/>
-      <circle cx="76" cy="36" r="8" fill="#1e293b" stroke="#000000" stroke-width="2"/>
-      <circle cx="76" cy="36" r="4" fill="#dfdece" stroke="#000000" stroke-width="1.5"/>
+      <rect x="2" y="4" width="7" height="24" rx="2" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.5"/>
+      <path d="M 6 12 L 18 20 L 18 25 L 6 20 Z" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.2"/>
+      <rect x="1" y="2" width="14" height="4.5" rx="1.5" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.5"/>
+      <path d="M 12 28 L 22 28 C 26 22, 32 16, 42 16 L 55 18 C 66 22, 78 28, 88 32 L 96 34 L 96 38 L 84 38 C 82 32, 72 32, 70 38 L 32 38 C 30 30, 16 30, 14 38 L 10 38 Z" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.8" />
+      <ellipse cx="46" cy="24" rx="13" ry="8.5" fill="#f4f3e7" stroke="#1c2420" stroke-width="1.5"/>
+      <text x="46" y="28" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="${String(numero).length > 1 ? "10.5" : "12"}" fill="#18201b" text-anchor="middle">${numero}</text>
+      <path d="M 40 16 L 46 8 L 52 16 Z" fill="${corSecundaria}" stroke="#1c2420" stroke-width="1"/>
+      <path d="M 88 32 L 98 34 L 98 39 L 88 38 Z" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.2"/>
+      <rect x="94" y="32" width="5" height="8" rx="1.5" fill="${corSecundaria}" stroke="#1c2420" stroke-width="1"/>
+      <circle cx="23" cy="35" r="10" fill="#242e29" stroke="#18201b" stroke-width="2"/>
+      <circle cx="23" cy="35" r="5" fill="#edecdf" stroke="#1c2420" stroke-width="1.5"/>
+      <circle cx="76" cy="36" r="8" fill="#242e29" stroke="#18201b" stroke-width="2"/>
+      <circle cx="76" cy="36" r="4" fill="#edecdf" stroke="#1c2420" stroke-width="1.5"/>
     </svg>
   `;
 }
@@ -1304,6 +1308,17 @@ function construirCardsSituacao(movidosSet = null) {
       ? "Em análise para o ISGH"
       : `Setor em análise: ${proc.unidadeAtual}`;
 
+    const spectrumBarsHtml = COLUNAS_STEPS.map((stepNum) => {
+      const filled = stepNum <= proc.etapaAtual;
+      const isCurrent = stepNum === proc.etapaAtual;
+      const cls = isCurrent
+        ? "status-spectrum-bar is-filled is-current"
+        : filled
+          ? "status-spectrum-bar is-filled"
+          : "status-spectrum-bar";
+      return `<span class="${cls}" style="--bar-color: ${isIsgh ? "var(--sesa-cyan)" : proc.corBox};"></span>`;
+    }).join("");
+
     const card = document.createElement("article");
     card.className = cardClass;
     card.dataset.procNum = String(proc.num);
@@ -1320,11 +1335,11 @@ function construirCardsSituacao(movidosSet = null) {
         <div class="status-card-resp">
           ${escaparHtml(textoSetorAnalise)}
         </div>
-        <div class="status-card-progress-row" aria-label="Andamento do processo: ${percentual}%">
-          <div class="status-card-progress" aria-hidden="true">
-            <div class="status-card-progress-fill" style="background-color: ${proc.corBox}; transform: scaleX(${progresso.toFixed(3)});"></div>
+        <div class="status-card-progress-row" role="meter" aria-valuemin="1" aria-valuemax="${COLUNAS_STEPS.length}" aria-valuenow="${proc.etapaAtual}" aria-label="Andamento do processo: ${percentual}%">
+          <div class="status-spectrum-track" aria-hidden="true">
+            ${spectrumBarsHtml}
           </div>
-          <span class="status-card-progress-pct">${percentual}%</span>
+          <span class="status-card-progress-pct">↗ ${percentual}%</span>
         </div>
         ${notaHtml}
         <div class="status-card-actions">
@@ -1339,22 +1354,44 @@ function construirCardsSituacao(movidosSet = null) {
     container.appendChild(card);
 
     if (foiMovido && podeAnimar()) {
-      const fill = card.querySelector(".status-card-progress-fill");
       gsap.fromTo(
         card,
         { scale: 0.985 },
-        { scale: 1, duration: 0.34, ease: "power2.out", clearProps: "transform" }
+        { scale: 1, duration: 0.34, ease: "back.out(1.4)", clearProps: "transform" }
       );
-      if (fill) {
+      const currentBar = card.querySelector(".status-spectrum-bar.is-current");
+      if (currentBar) {
         gsap.fromTo(
-          fill,
-          { scaleX: Math.max(0.05, progresso - 0.08) },
-          { scaleX: progresso, duration: 0.45, ease: "power2.out" }
+          currentBar,
+          { scaleY: 0.4, opacity: 0.4 },
+          { scaleY: 1, opacity: 1, duration: 0.42, ease: "back.out(1.8)", clearProps: "transform,opacity" }
         );
       }
       gsap.delayedCall(1.1, () => card.classList.remove("is-just-moved"));
     }
   });
+
+  atualizarKpisHero();
+}
+
+function atualizarKpisHero() {
+  const totalEl = document.getElementById("kpiTotal");
+  const isghEl = document.getElementById("kpiIsgh");
+  const warnEl = document.getElementById("kpiWarning");
+  const critEl = document.getElementById("kpiCritical");
+
+  if (totalEl) totalEl.textContent = String(PROCESSOS.length);
+  if (isghEl) {
+    isghEl.textContent = String(
+      PROCESSOS.filter((p) => p.etapaAtual === 4 || p.etapaAtual === 17).length
+    );
+  }
+  if (warnEl) {
+    warnEl.textContent = String(PROCESSOS.filter((p) => p.statusNivel === "warning").length);
+  }
+  if (critEl) {
+    critEl.textContent = String(PROCESSOS.filter((p) => p.statusNivel === "critical").length);
+  }
 }
 
 function renderizarTudo({ animarCarrinhos = true } = {}) {
@@ -2307,6 +2344,7 @@ async function atualizarViaSuite() {
   btn.disabled = true;
   btn.classList.add("is-loading");
   label.textContent = "Consultando...";
+  sincronizarCamadaClipPath(btn);
 
   try {
     let resultado;
@@ -2338,6 +2376,7 @@ async function atualizarViaSuite() {
     btn.disabled = false;
     btn.classList.remove("is-loading");
     label.textContent = "Consultar SUITE";
+    sincronizarCamadaClipPath(btn);
   }
 }
 
@@ -2369,6 +2408,7 @@ async function baixarImagemPainel() {
     btn.classList.add("is-loading");
   }
   if (label) label.textContent = "Gerando...";
+  if (btn) sincronizarCamadaClipPath(btn);
 
   const scrollLeftAnterior = trackScroll ? trackScroll.scrollLeft : 0;
   const scrollTopAnterior = trackScroll ? trackScroll.scrollTop : 0;
@@ -2380,10 +2420,11 @@ async function baixarImagemPainel() {
       trackScroll.scrollTop = 0;
     }
     if (painel) painel.classList.add("is-capturing");
+    document.body.classList.add("is-capturing-page");
 
     const canvas = await html2canvas(alvo, {
       scale: 2,
-      backgroundColor: "#dfdece",
+      backgroundColor: document.documentElement.classList.contains("dark") ? "#353835" : "#dfdece",
       useCORS: true,
       logging: false,
       scrollX: 0,
@@ -2408,6 +2449,7 @@ async function baixarImagemPainel() {
     mostrarToast("Não foi possível gerar a imagem do painel.", "error");
   } finally {
     if (painel) painel.classList.remove("is-capturing");
+    document.body.classList.remove("is-capturing-page");
     if (trackScroll) {
       trackScroll.scrollLeft = scrollLeftAnterior;
       trackScroll.scrollTop = scrollTopAnterior;
@@ -2417,7 +2459,137 @@ async function baixarImagemPainel() {
       btn.classList.remove("is-loading");
     }
     if (label) label.textContent = textoOriginal;
+    if (btn) sincronizarCamadaClipPath(btn);
   }
+}
+
+/* ==========================================================================
+   Assinaturas Interativas SESA / OHAKO
+   1. Botão CTA com revelação circular clip-path ancorada no cursor
+   2. Relógio Editorial em Tempo Real no Rodapé + Moldura .ohako-ready
+   ========================================================================== */
+
+function sincronizarCamadaClipPath(btn) {
+  if (!btn) return;
+  const base = btn.querySelector(".btn-layer");
+  const clone = btn.querySelector(".btn-layer-inverse");
+  if (!base || !clone) return;
+  const temp = base.cloneNode(true);
+  temp.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+  clone.innerHTML = temp.innerHTML;
+}
+
+function inicializarBotoesClipPath() {
+  const botoes = document.querySelectorAll(".ohako-clip-btn");
+  botoes.forEach((btn) => {
+    const base = btn.querySelector(".btn-layer");
+    if (!base) return;
+
+    if (!btn.querySelector(".btn-layer-inverse")) {
+      const inverse = document.createElement("span");
+      inverse.className = "btn-layer-inverse";
+      inverse.setAttribute("aria-hidden", "true");
+      btn.appendChild(inverse);
+      btn.classList.add("has-clip-layer");
+      sincronizarCamadaClipPath(btn);
+    }
+
+    const posicionarRaio = (clientX, clientY, centralizar = false) => {
+      const rect = btn.getBoundingClientRect();
+      const x = centralizar ? rect.width / 2 : Math.max(0, Math.min(rect.width, clientX - rect.left));
+      const y = centralizar ? rect.height / 2 : Math.max(0, Math.min(rect.height, clientY - rect.top));
+      const r = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y)) + 4;
+      btn.style.setProperty("--clip-x", `${x.toFixed(1)}px`);
+      btn.style.setProperty("--clip-y", `${y.toFixed(1)}px`);
+      btn.style.setProperty("--clip-r", `${r.toFixed(1)}px`);
+    };
+
+    btn.addEventListener("pointerenter", (e) => {
+      if (btn.disabled) return;
+      posicionarRaio(e.clientX, e.clientY, false);
+      btn.classList.add("is-clip-active");
+    });
+
+    btn.addEventListener("pointerleave", (e) => {
+      posicionarRaio(e.clientX, e.clientY, false);
+      btn.classList.remove("is-clip-active");
+    });
+
+    btn.addEventListener("focus", () => {
+      if (btn.disabled || !btn.matches(":focus-visible")) return;
+      posicionarRaio(0, 0, true);
+      btn.classList.add("is-clip-active");
+    });
+
+    btn.addEventListener("blur", () => {
+      btn.classList.remove("is-clip-active");
+    });
+  });
+}
+
+const TEMA_STORAGE_KEY = "sesa_fluxo_tema";
+
+function obterTemaAtual() {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function aplicarTema(tema, persistir = true) {
+  const escuro = tema === "dark";
+  document.documentElement.classList.toggle("dark", escuro);
+
+  if (persistir) {
+    try {
+      localStorage.setItem(TEMA_STORAGE_KEY, escuro ? "dark" : "light");
+    } catch (_) {}
+  }
+
+  const btn = document.getElementById("btnToggleTema");
+  const label = document.getElementById("labelTema");
+  const icone = document.getElementById("iconeTema");
+
+  if (btn) {
+    btn.setAttribute("aria-pressed", escuro ? "true" : "false");
+    btn.title = escuro ? "Mudar para o tema claro" : "Mudar para o tema escuro";
+  }
+  if (label) {
+    label.textContent = escuro ? "Tema Claro" : "Tema Escuro";
+  }
+  if (icone) {
+    icone.innerHTML = escuro
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>'
+      : '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
+  }
+  if (btn) {
+    sincronizarCamadaClipPath(btn);
+  }
+}
+
+function alternarTema() {
+  const proximo = obterTemaAtual() === "dark" ? "light" : "dark";
+  aplicarTema(proximo, true);
+}
+
+function inicializarTema() {
+  let temaInicial = "light";
+  try {
+    const salvo = localStorage.getItem(TEMA_STORAGE_KEY);
+    if (salvo === "dark" || salvo === "light") temaInicial = salvo;
+  } catch (_) {}
+  aplicarTema(temaInicial, false);
+}
+
+function inicializarRelogioOhako() {
+  const el = document.getElementById("ohakoLiveClock");
+  if (!el) return;
+  const tick = () => {
+    el.textContent = new Date().toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+  };
+  tick();
+  setInterval(tick, 1000);
 }
 
 /* ==========================================================================
@@ -2460,10 +2632,20 @@ document.addEventListener("click", (event) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  inicializarTema();
   inicializarMotorAnimacao();
+  inicializarBotoesClipPath();
+  inicializarRelogioOhako();
   construirGrade();
   renderizarTudo({ animarCarrinhos: false });
   executarIntroTimeline();
   registrarMicrointeracoes();
   verificarSistema();
+
+  // Ativa moldura neon da viewport e inversão do bloco do logo pós-intro (OHAKO)
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      document.documentElement.classList.add("ohako-ready");
+    }, 180);
+  });
 });

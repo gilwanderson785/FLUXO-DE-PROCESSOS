@@ -4,139 +4,264 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fluxo de Processos da COCGE — SESA/CE</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Crect x='6' y='12' width='20' height='8' rx='4' fill='%23ffff23'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%23ffffff'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ebeada' stroke='%2326a737' stroke-width='2'/%3E%3Crect x='6' y='12' width='20' height='8' rx='4' fill='%2326a737'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%23f59c00'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%234ec6e0'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261217-1">
-  <link rel="stylesheet" href="./styles.css?v=20261217-6">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css?v=20261218-sesa-7">
+  <link rel="stylesheet" href="./styles.css?v=20261218-sesa-7">
+  <script>
+    try {
+      if (localStorage.getItem("sesa_fluxo_tema") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (_) {}
+  </script>
 </head>
 <body>
 
-  <main class="page-shell">
+  <!-- MOLDURA NEON FIXA DA VIEWPORT (ASSINATURA OHAKO) -->
+  <div class="ohako-viewport-frame" aria-hidden="true"></div>
 
-    <!-- CABEÇALHO PRINCIPAL -->
-    <header class="top-header">
-      <div class="brand-block">
-        <div class="brand-pills">
-          <span class="pill-label is-inverse">SESA / CE</span>
-          <span class="pill-label is-status" id="statusSistema">
-            <span class="status-dot" id="statusDot" aria-hidden="true"></span>
-            <span id="statusTexto">Verificando sistema...</span>
-          </span>
-          <span class="pill-label is-inverse" id="syncTime">Última atualização: --</span>
-        </div>
-        <h1 class="page-title">Fluxo de Processos da COCGE</h1>
-        <p class="page-subtitle">Acompanhamento operacional dos termos aditivos de prorrogação contratual</p>
-      </div>
+  <!-- NAVBAR STICKY OHAKO (POINTER-EVENTS SELETIVOS) -->
+  <nav class="ohako-nav" aria-label="Ações principais do painel">
+    <div class="ohako-logo-group" data-logo-group="true">
+      <span class="ohako-logo-block" data-logo-block="true" aria-hidden="true"></span>
+      <a class="ohako-logo-link" href="#topo" aria-label="Fluxo de Processos da COCGE — SESA/CE">
+        <span class="ohako-logo-wordmark">COCGE</span>
+        <span class="ohako-logo-sub">SESA/CE • FLOW</span>
+      </a>
+    </div>
 
-      <div class="header-actions">
-        <button type="button" id="btnBaixarImagem" class="btn btn-dark" onclick="baixarImagemPainel()" title="Baixar imagem da esteira dos carrinhos">
+    <div class="header-actions" data-cta="" data-header-controls="true">
+      <button
+        type="button"
+        id="btnToggleTema"
+        class="btn btn-dark ohako-clip-btn"
+        onclick="alternarTema()"
+        aria-pressed="false"
+        title="Alternar entre tema claro e tema escuro"
+      >
+        <span class="btn-layer">
+          <svg id="iconeTema" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+          <span id="labelTema">Tema Escuro</span>
+        </span>
+      </button>
+
+      <button type="button" id="btnBaixarImagem" class="btn btn-dark ohako-clip-btn" onclick="baixarImagemPainel()" title="Baixar imagem da esteira dos carrinhos">
+        <span class="btn-layer">
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
           <span id="labelBaixarImagem">Baixar Imagem</span>
-        </button>
-        <button type="button" class="btn btn-dark" onclick="abrirModalMovimentoGenerico()">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h10a5 5 0 015 5v2M3 10l6 6m-6-6l6-6"/></svg>
-          Movimentar Carrinho
-        </button>
-        <button type="button" id="btnAtualizarSuite" class="btn btn-primary" onclick="atualizarViaSuite()">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </span>
+      </button>
+
+      <button type="button" class="btn btn-dark ohako-clip-btn" onclick="abrirModalMovimentoGenerico()">
+        <span class="btn-layer">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10h10a5 5 0 015 5v2M3 10l6 6m-6-6l6-6"/>
+          </svg>
+          <span>Movimentar</span>
+        </span>
+      </button>
+
+      <button type="button" class="btn btn-dark ohako-clip-btn" onclick="abrirHistoricoModal()">
+        <span class="btn-layer">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Histórico</span>
+        </span>
+      </button>
+
+      <button type="button" id="btnAtualizarSuite" class="btn btn-primary ohako-clip-btn" onclick="atualizarViaSuite()">
+        <span class="btn-layer">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
           <span id="labelAtualizar">Consultar SUITE</span>
-        </button>
-        <button type="button" class="btn btn-dark" onclick="abrirHistoricoModal()">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          Histórico
-        </button>
+          <span class="btn-cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square">
+              <path d="M7 17L17 7M8 7h9v9"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="ohako-main" id="topo">
+
+    <!-- FAIXA HERO EDITORIAL CLARA (#ffffff) -->
+    <header class="top-header ohako-hero">
+      <div class="ohako-container ohako-hero-inner">
+        <div class="brand-block">
+          <div class="brand-pills">
+            <span class="pill-label">SESA / CE</span>
+            <span class="pill-label is-status" id="statusSistema">
+              <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+              <span id="statusTexto">Verificando sistema...</span>
+            </span>
+            <span class="pill-label is-mono" id="syncTime">Última atualização: --</span>
+          </div>
+
+          <h1 class="page-title title-boing">
+            <span class="title-chip">FLUXO DE PROCESSOS</span>
+            <span class="title-chip is-brand">DA COCGE</span>
+          </h1>
+
+          <p class="page-subtitle">
+            Acompanhamento operacional dos termos aditivos de prorrogação, aporte e supressão contratual na esteira de 21 etapas.
+          </p>
+        </div>
+
+        <!-- TELEMETRIA COMPACTA DOS 4 EIXOS DE STATUS -->
+        <div class="ohako-kpi-strip" aria-label="Resumo quantitativo da esteira">
+          <div class="ohako-kpi" style="--kpi-accent: var(--q-cyber); --kpi-num-color: var(--kpi-brand-text);">
+            <span class="ohako-kpi-label">PROCESSOS</span>
+            <strong class="ohako-kpi-val" id="kpiTotal">16</strong>
+          </div>
+          <div class="ohako-kpi" style="--kpi-accent: var(--q-chill); --kpi-num-color: var(--kpi-isgh-text);">
+            <span class="ohako-kpi-label">NO ISGH</span>
+            <strong class="ohako-kpi-val" id="kpiIsgh">--</strong>
+          </div>
+          <div class="ohako-kpi" style="--kpi-accent: var(--q-organic); --kpi-num-color: var(--kpi-warning-text);">
+            <span class="ohako-kpi-label">ATENÇÃO</span>
+            <strong class="ohako-kpi-val" id="kpiWarning">--</strong>
+          </div>
+          <div class="ohako-kpi" style="--kpi-accent: var(--state-error); --kpi-num-color: var(--kpi-error-text);">
+            <span class="ohako-kpi-label">CRÍTICOS</span>
+            <strong class="ohako-kpi-val" id="kpiCritical">--</strong>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- ESTEIRA DE ETAPAS -->
-    <section class="surface-panel track-panel" aria-label="Esteira de tramitação dos aditivos">
-      <div class="track-scroll" id="trackScroll">
-      <table class="grid-container" id="gridTable">
-        <thead>
-          <tr>
-            <th class="th-aditivo" rowspan="2">ADITIVO</th>
-            <th class="th-fluxo-tipo th-fluxo-atual" rowspan="2">Etapa Atual</th>
-            <th class="th-step-num" data-col="1">1</th>
-            <th class="th-step-num" data-col="2">2</th>
-            <th class="th-step-num" data-col="3">3</th>
-            <th class="th-step-num" data-col="4">4</th>
-            <th class="th-step-num" data-col="5">5</th>
-            <th class="th-step-num" data-col="6">6</th>
-            <th class="th-step-num" data-col="7">7</th>
-            <th class="th-step-num" data-col="8">8</th>
-            <th class="th-step-num" data-col="9">9</th>
-            <th class="th-step-num" data-col="10">10</th>
-            <th class="th-step-num" data-col="11">11</th>
-            <th class="th-step-num" data-col="12">12</th>
-            <th class="th-step-num" data-col="13">13</th>
-            <th class="th-step-num" data-col="14">14</th>
-            <th class="th-step-num" data-col="15">15</th>
-            <th class="th-step-num" data-col="16">16</th>
-            <th class="th-step-num" data-col="17">17</th>
-            <th class="th-step-num" data-col="18">18</th>
-            <th class="th-step-num" data-col="19">19</th>
-            <th class="th-step-num" data-col="20">20</th>
-            <th class="th-step-num" data-col="21">21</th>
-          </tr>
-          <tr>
-            <th class="th-unit-tag bg-super" title="Superintendência Regional">SUPERIN<br>TENDÊNCIA</th>
-            <th class="th-unit-tag bg-seade" title="Secretaria Executiva de Atenção à Saúde">SEADE</th>
-            <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
-            <th class="th-unit-tag bg-isgh" title="ISGH (Movimentação Manual via E-mail)">ISGH<br><small>(E-mail)</small></th>
-            <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
-            <th class="th-unit-tag bg-cogeo" title="Coordenadoria de Gestão Orçamentária">COGEO</th>
-            <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
-            <th class="th-unit-tag bg-super" title="Superintendência Regional">SUPERIN<br>TENDÊNCIA</th>
-            <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
-            <th class="th-unit-tag bg-cogco" title="Coordenadoria Financeira/Contábil">COGCO</th>
-            <th class="th-unit-tag bg-spjur" title="Superadoria Jurídica">SPJUR</th>
-            <th class="th-unit-tag bg-seafi" title="Secretaria Executiva Administrativo-Financeira">SEAFI</th>
-            <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
-            <th class="th-unit-tag bg-sepgi" title="Secretaria Executiva de Planejamento e Gestão Interna">SEPGI</th>
-            <th class="th-unit-tag bg-spjur" title="Superadoria Jurídica">SPJUR</th>
-            <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
-            <th class="th-unit-tag bg-isgh" title="ISGH (Movimentação Manual via E-mail)">ISGH<br><small>(E-mail)</small></th>
-            <th class="th-unit-tag bg-seafi" title="Secretaria Executiva Administrativo-Financeira">SEAFI</th>
-            <th class="th-unit-tag bg-cogco" title="Coordenadoria Financeira/Contábil">COGCO</th>
-            <th class="th-unit-tag bg-spjur" title="Superadoria Jurídica">SPJUR</th>
-            <th class="th-unit-tag bg-casaciv" title="Casa Civil do Estado do Ceará">CASA CIVIL</th>
-          </tr>
-        </thead>
-        <tbody id="gridBody"></tbody>
-      </table>
-      </div>
-    </section>
+    <!-- FAIXA INSTITUCIONAL SESA / CEARÁ (TRANSIÇÃO ESTÁTICA) -->
+    <div class="sesa-stage-divider" aria-hidden="true"></div>
 
-    <!-- SITUAÇÃO ATUAL DOS PROCESSOS -->
-    <section aria-label="Situação atual dos processos">
-      <div class="section-header">
-        <div>
-          <span class="pill-label">Resumo Operacional</span>
-          <h2 class="section-heading" style="margin-top: 8px;">Situação Atual dos Processos</h2>
-          <p class="section-sub">Setor em análise, tempo de permanência e ações rápidas</p>
+    <!-- ESTÁGIO OPERACIONAL CLARO (#ffffff) -->
+    <div class="ohako-dark-stage">
+      <div class="ohako-container">
+
+        <!-- CABEÇALHO DA ESTEIRA -->
+        <div class="section-header section-header-track">
+          <div>
+            <span class="ohako-eyebrow">TRACK MONITOR • 21 ETAPAS</span>
+            <h2 class="section-heading">Esteira de Tramitação</h2>
+          </div>
+          <p class="section-sub">Clique em qualquer carrinho para avançar, retornar ou escolher uma etapa específica</p>
+        </div>
+
+        <!-- ESTEIRA DE ETAPAS -->
+        <section class="surface-panel track-panel" aria-label="Esteira de tramitação dos aditivos">
+          <div class="track-scroll" id="trackScroll">
+            <table class="grid-container" id="gridTable">
+              <thead>
+                <tr>
+                  <th class="th-aditivo" rowspan="2">ADITIVO</th>
+                  <th class="th-fluxo-tipo th-fluxo-atual" rowspan="2">Etapa Atual</th>
+                  <th class="th-step-num" data-col="1">1</th>
+                  <th class="th-step-num" data-col="2">2</th>
+                  <th class="th-step-num" data-col="3">3</th>
+                  <th class="th-step-num" data-col="4">4</th>
+                  <th class="th-step-num" data-col="5">5</th>
+                  <th class="th-step-num" data-col="6">6</th>
+                  <th class="th-step-num" data-col="7">7</th>
+                  <th class="th-step-num" data-col="8">8</th>
+                  <th class="th-step-num" data-col="9">9</th>
+                  <th class="th-step-num" data-col="10">10</th>
+                  <th class="th-step-num" data-col="11">11</th>
+                  <th class="th-step-num" data-col="12">12</th>
+                  <th class="th-step-num" data-col="13">13</th>
+                  <th class="th-step-num" data-col="14">14</th>
+                  <th class="th-step-num" data-col="15">15</th>
+                  <th class="th-step-num" data-col="16">16</th>
+                  <th class="th-step-num" data-col="17">17</th>
+                  <th class="th-step-num" data-col="18">18</th>
+                  <th class="th-step-num" data-col="19">19</th>
+                  <th class="th-step-num" data-col="20">20</th>
+                  <th class="th-step-num" data-col="21">21</th>
+                </tr>
+                <tr>
+                  <th class="th-unit-tag bg-super" title="Superintendência Regional">SUPERIN<br>TENDÊNCIA</th>
+                  <th class="th-unit-tag bg-seade" title="Secretaria Executiva de Atenção à Saúde">SEADE</th>
+                  <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
+                  <th class="th-unit-tag bg-isgh" title="ISGH (Movimentação Manual via E-mail)">ISGH<br><small>(E-mail)</small></th>
+                  <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
+                  <th class="th-unit-tag bg-cogeo" title="Coordenadoria de Gestão Orçamentária">COGEO</th>
+                  <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
+                  <th class="th-unit-tag bg-super" title="Superintendência Regional">SUPERIN<br>TENDÊNCIA</th>
+                  <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
+                  <th class="th-unit-tag bg-cogco" title="Coordenadoria Financeira/Contábil">COGCO</th>
+                  <th class="th-unit-tag bg-spjur" title="Superadoria Jurídica">SPJUR</th>
+                  <th class="th-unit-tag bg-seafi" title="Secretaria Executiva Administrativo-Financeira">SEAFI</th>
+                  <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
+                  <th class="th-unit-tag bg-sepgi" title="Secretaria Executiva de Planejamento e Gestão Interna">SEPGI</th>
+                  <th class="th-unit-tag bg-spjur" title="Superadoria Jurídica">SPJUR</th>
+                  <th class="th-unit-tag bg-cocge" title="Coordenadoria de Contratos de Gestão">COCGE</th>
+                  <th class="th-unit-tag bg-isgh" title="ISGH (Movimentação Manual via E-mail)">ISGH<br><small>(E-mail)</small></th>
+                  <th class="th-unit-tag bg-seafi" title="Secretaria Executiva Administrativo-Financeira">SEAFI</th>
+                  <th class="th-unit-tag bg-cogco" title="Coordenadoria Financeira/Contábil">COGCO</th>
+                  <th class="th-unit-tag bg-spjur" title="Superadoria Jurídica">SPJUR</th>
+                  <th class="th-unit-tag bg-casaciv" title="Casa Civil do Estado do Ceará">CASA CIVIL</th>
+                </tr>
+              </thead>
+              <tbody id="gridBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SITUAÇÃO ATUAL DOS PROCESSOS -->
+        <section class="status-section" aria-label="Situação atual dos processos">
+          <div class="section-header">
+            <div>
+              <span class="ohako-eyebrow">RESUMO OPERACIONAL • ESPECTRO DE ETAPAS</span>
+              <h2 class="section-heading">Situação Atual dos Processos</h2>
+              <p class="section-sub">Setor em análise, tempo de permanência, progresso por etapa e ações rápidas</p>
+            </div>
+          </div>
+
+          <div class="status-cards-grid" id="statusCardsContainer"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- RODAPÉ EDITORIAL CLARO (#ffffff) COM FAIXA SESA, LEGENDA E RELÓGIO -->
+    <footer class="ohako-footer" data-site-footer="true">
+      <div class="sesa-bar-stripe" aria-hidden="true"></div>
+      <div class="ohako-container">
+        <div class="legend-row">
+          <span class="ohako-eyebrow legend-label">LEGENDA DE UNIDADES</span>
+          <div class="legend-items">
+            <span class="legend-item"><span class="legend-dot bg-super"></span> Superintendência</span>
+            <span class="legend-item"><span class="legend-dot bg-seade"></span> SEADE</span>
+            <span class="legend-item"><span class="legend-dot bg-cocge"></span> COCGE</span>
+            <span class="legend-item"><span class="legend-dot bg-isgh"></span> ISGH (Etapas 4 e 17 • E-mail)</span>
+            <span class="legend-item"><span class="legend-dot bg-cogeo"></span> COGEO</span>
+            <span class="legend-item"><span class="legend-dot bg-cogco"></span> COGCO (Etapas 10 e 19)</span>
+            <span class="legend-item"><span class="legend-dot bg-spjur"></span> SPJUR</span>
+            <span class="legend-item"><span class="legend-dot bg-seafi"></span> SEAFI (Etapas 12 e 18)</span>
+            <span class="legend-item"><span class="legend-dot bg-sepgi"></span> SEPGI</span>
+            <span class="legend-item"><span class="legend-dot bg-casaciv"></span> Casa Civil</span>
+          </div>
+        </div>
+
+        <div class="ohako-footer-bottom">
+          <div class="ohako-footer-brand">
+            <span class="ohako-footer-wordmark">COCGE / SESA-CE</span>
+            <span class="ohako-footer-meta">Secretaria da Saúde do Estado do Ceará • Termos Aditivos</span>
+          </div>
+          <div class="ohako-footer-clock">
+            <span class="ohako-eyebrow">HORA LOCAL • FORTALEZA (BRT)</span>
+            <span class="ohako-clock-time" id="ohakoLiveClock">--:--:--</span>
+          </div>
         </div>
       </div>
-    </section>
-
-    <section class="status-cards-grid" id="statusCardsContainer"></section>
-
-    <!-- LEGENDA -->
-    <footer class="surface-panel legend-row">
-      <strong style="color: var(--color-text-primary);">Legenda:</strong>
-      <span class="legend-item"><span class="legend-dot bg-super"></span> Superintendência</span>
-      <span class="legend-item"><span class="legend-dot bg-seade"></span> SEADE</span>
-      <span class="legend-item"><span class="legend-dot bg-cocge"></span> Cocge</span>
-      <span class="legend-item"><span class="legend-dot bg-isgh"></span> ISGH (Etapas 4 e 17 • E-mail)</span>
-      <span class="legend-item"><span class="legend-dot bg-cogeo"></span> Cogeo</span>
-      <span class="legend-item"><span class="legend-dot bg-cogco"></span> Cogco (Etapas 10 e 19)</span>
-      <span class="legend-item"><span class="legend-dot bg-spjur"></span> SPJUR</span>
-      <span class="legend-item"><span class="legend-dot bg-seafi"></span> SEAFI (Etapas 12 e 18)</span>
-      <span class="legend-item"><span class="legend-dot bg-sepgi"></span> SEPGI</span>
-      <span class="legend-item"><span class="legend-dot bg-casaciv"></span> Casa Civil</span>
     </footer>
 
   </main>
@@ -216,8 +341,12 @@
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn btn-dark" onclick="fecharModalMovimento()">Cancelar</button>
-        <button type="button" class="btn btn-primary" onclick="confirmarMovimentacao()">Confirmar</button>
+        <button type="button" class="btn btn-dark ohako-clip-btn" onclick="fecharModalMovimento()">
+          <span class="btn-layer">Cancelar</span>
+        </button>
+        <button type="button" class="btn btn-primary ohako-clip-btn" onclick="confirmarMovimentacao()">
+          <span class="btn-layer">Confirmar</span>
+        </button>
       </div>
     </div>
   </div>
@@ -252,7 +381,9 @@
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" onclick="fecharHistoricoModal()">Fechar</button>
+        <button type="button" class="btn btn-primary ohako-clip-btn" onclick="fecharHistoricoModal()">
+          <span class="btn-layer">Fechar</span>
+        </button>
       </div>
     </div>
   </div>
@@ -291,6 +422,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="./html2canvas.min.js"></script>
   <script src="./config.js?v=20261213-1"></script>
-  <script src="./app.js?v=20261217-7"></script>
+  <script src="./app.js?v=20261218-sesa-7"></script>
 </body>
 </html>
