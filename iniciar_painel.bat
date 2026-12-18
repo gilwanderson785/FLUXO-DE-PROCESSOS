@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title Painel de Aditivos - SESA/CE
+title Fluxo de Processos da COCGE - SESA/CE
 cd /d "%~dp0"
 
 echo ==================================================
-echo   Painel de Aditivos - SESA/CE
+echo   Fluxo de Processos da COCGE - SESA/CE
 echo   Iniciando o sistema...
 echo ==================================================
 echo.

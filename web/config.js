@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Configuração de Sincronização em Nuvem — Painel de Aditivos SESA/CE
+   Configuração de Sincronização em Nuvem — Fluxo de Processos da COCGE SESA/CE
    ========================================================================== */
 
 window.PAINEL_CONFIG = {

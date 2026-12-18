@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Lógica do Painel de Aditivos — SESA/CE
+   Lógica do Fluxo de Processos da COCGE — SESA/CE
    ========================================================================== */
 
 const COLUNAS_STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
@@ -2396,7 +2396,7 @@ async function baixarImagemPainel() {
     const dataAtual = new Date();
     const dataStr = dataAtual.toISOString().slice(0, 10);
     const horaStr = dataAtual.toTimeString().slice(0, 5).replace(":", "h");
-    link.download = `painel-aditivos-carrinhos-${dataStr}-${horaStr}.png`;
+    link.download = `fluxo-processos-cocge-carrinhos-${dataStr}-${horaStr}.png`;
     link.href = dataUrl;
     document.body.appendChild(link);
     link.click();

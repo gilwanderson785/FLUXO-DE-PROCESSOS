@@ -1,4 +1,4 @@
-# Painel de Aditivos — SESA/CE
+# Fluxo de Processos da COCGE — SESA/CE
 
 Painel operacional para acompanhamento dos **Termos Aditivos de Prorrogação Contratual** da Secretaria da Saúde do Estado do Ceará (SESA/CE), com esteira visual de etapas, controle manual das etapas do ISGH, histórico de movimentações e consulta ao SUITE.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Servidor local do Painel de Aditivos (SESA/CE).
+Servidor local do Fluxo de Processos da COCGE (SESA/CE).
 Serve a interface web e gerencia a persistência dos processos e histórico.
 """
 
@@ -607,7 +607,7 @@ def iniciar_servidor(porta_desejada=None, abrir_navegador=False):
         url = f"http://localhost:{porta}"
 
     print("==================================================", flush=True)
-    print("  Painel de Aditivos - SESA/CE", flush=True)
+    print("  Fluxo de Processos da COCGE - SESA/CE", flush=True)
     print(f"  Status: Sistema funcionando em {url}", flush=True)
     print("  Pressione Ctrl+C para encerrar.", flush=True)
     print("==================================================", flush=True)
@@ -626,7 +626,7 @@ def iniciar_servidor(porta_desejada=None, abrir_navegador=False):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Servidor do Painel de Aditivos SESA/CE")
+    parser = argparse.ArgumentParser(description="Servidor do Fluxo de Processos da COCGE SESA/CE")
     parser.add_argument("--port", type=int, default=None, help="Porta inicial do servidor")
     parser.add_argument("--open", action="store_true", help="Abre o navegador automaticamente")
     args = parser.parse_args()
