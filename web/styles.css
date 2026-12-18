@@ -879,6 +879,7 @@ html:not(.has-gsap) .f1-car-wrapper:hover {
 /* === LEGENDA === */
 .legend-row {
   display: flex;
+  justify-content: center;
   gap: 14px;
   flex-wrap: wrap;
   align-items: center;
