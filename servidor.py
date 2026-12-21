@@ -71,7 +71,12 @@ PROCESSOS_INICIAIS = [
     (14, "HGWA", "Aditivo de prorrogação HGWA",         "24001.101977/2026-49", 4,  "ISGH (E-mail)",    "", "09 dias 14h 54m",    "critical", "#eab308", "#eab308", "#fef08a"),
     (15, "HRC",  "Aditivo de prorrogação HRC",          "24001.102890/2026-99", 4,  "ISGH (E-mail)",    "", "03 dias 21h 11m",    "warning",  "#0284c7", "#0284c7", "#7dd3fc"),
     (16, "HELV", "Aditivo de alteração de perfil HELV", "",                     18, "SESA/SEAFI",       "", "Atualização manual", "normal",   "#9333ea", "#9333ea", "#d8b4fe"),
+    (17, "HRI",  "Prorrogação do Contrato de Gestão nº 02/2025 – Hospital Regional de Itapipoca – HRI", "24001.082980/2026-56", 21, "CASA CIVIL", "", "Concluído", "normal", "#008241", "#26a737", "#4ec6e0"),
 ]
+
+CONCLUIDOS_INICIAIS = {
+    17: "Prorrogação do Contrato de Gestão nº 02/2025 – HRI",
+}
 
 
 def conectar_dados():
@@ -103,10 +108,22 @@ def inicializar_dados():
             cor_box TEXT,
             cor_carro TEXT,
             cor_carro_sec TEXT,
-            ultima_atualizacao TEXT
+            ultima_atualizacao TEXT,
+            concluido INTEGER DEFAULT 0,
+            concluido_em TEXT DEFAULT '',
+            nota_conclusao TEXT DEFAULT ''
         )
         """
     )
+
+    # Migração leve para bancos existentes sem colunas de conclusão
+    colunas_proc = {r["name"] for r in cur.execute("PRAGMA table_info(processos)").fetchall()}
+    if "concluido" not in colunas_proc:
+        cur.execute("ALTER TABLE processos ADD COLUMN concluido INTEGER DEFAULT 0")
+    if "concluido_em" not in colunas_proc:
+        cur.execute("ALTER TABLE processos ADD COLUMN concluido_em TEXT DEFAULT ''")
+    if "nota_conclusao" not in colunas_proc:
+        cur.execute("ALTER TABLE processos ADD COLUMN nota_conclusao TEXT DEFAULT ''")
 
     cur.execute(
         """
@@ -124,19 +141,23 @@ def inicializar_dados():
         """
     )
 
-    # Popula os 8 processos iniciais apenas se a tabela estiver vazia
-    cur.execute("SELECT COUNT(*) FROM processos")
-    if cur.fetchone()[0] == 0:
-        agora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        cur.executemany(
+    # Garante que todos os processos iniciais (incluindo novos cadastrados) existam na tabela
+    agora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    for item in PROCESSOS_INICIAIS:
+        num_proc = item[0]
+        eh_concluido = 1 if num_proc in CONCLUIDOS_INICIAIS else 0
+        data_conc = agora if eh_concluido else ""
+        nota_conc = CONCLUIDOS_INICIAIS.get(num_proc, "")
+        cur.execute(
             """
             INSERT OR IGNORE INTO processos (
                 numero, sigla, titulo, nup, etapa_atual, unidade_atual,
                 responsavel, permanencia, status_nivel, cor_box,
-                cor_carro, cor_carro_sec, ultima_atualizacao
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                cor_carro, cor_carro_sec, ultima_atualizacao,
+                concluido, concluido_em, nota_conclusao
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            [(*item, agora) for item in PROCESSOS_INICIAIS],
+            (*item, agora, eh_concluido, data_conc, nota_conc),
         )
 
     # Normaliza registros legados salvos antes da inclusão da etapa 19 (COGCO)
@@ -241,6 +262,60 @@ def mover_processo(numero, nova_etapa, justificativa, protocolo="", tipo_movimen
         "etapaOrigem": etapa_origem,
         "novaEtapa": nova_etapa,
         "unidadeAtual": nova_unidade,
+        "ultimaAtualizacao": agora_str,
+    }
+
+
+def definir_conclusao_processo(numero, concluido, nota=""):
+    """Marca um processo como concluído (movendo-o para a aba de Concluídos) ou o reativa na Esteira."""
+    conn = conectar_dados()
+    cur = conn.cursor()
+    cur.execute("SELECT etapa_atual FROM processos WHERE numero = ?", (numero,))
+    row = cur.fetchone()
+    if not row:
+        conn.close()
+        raise LookupError(f"Processo {numero} não encontrado.")
+
+    etapa_atual = row["etapa_atual"]
+    agora_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    flag = 1 if concluido else 0
+    concluido_em = agora_str if flag else ""
+    nota_limpa = str(nota or "").strip() if flag else ""
+
+    cur.execute(
+        """
+        UPDATE processos
+        SET concluido = ?, concluido_em = ?, nota_conclusao = ?, ultima_atualizacao = ?
+        WHERE numero = ?
+        """,
+        (flag, concluido_em, nota_limpa, agora_str, numero),
+    )
+
+    tipo_mov = "CONCLUSAO" if flag else "REATIVACAO"
+    just_hist = nota_limpa or (
+        "Processo movido para a aba de Processos Concluídos."
+        if flag
+        else "Processo reativado na Esteira de Tramitação."
+    )
+
+    cur.execute(
+        """
+        INSERT INTO historico_movimentacoes
+            (processo_numero, etapa_origem, etapa_destino, tipo_movimento, justificativa, protocolo, data_hora)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (numero, etapa_atual, etapa_atual, tipo_mov, just_hist, "", agora_str),
+    )
+
+    conn.commit()
+    conn.close()
+
+    return {
+        "success": True,
+        "numero": numero,
+        "concluido": bool(flag),
+        "concluidoEm": concluido_em,
+        "notaConclusao": nota_limpa,
         "ultimaAtualizacao": agora_str,
     }
 
@@ -405,7 +480,9 @@ def sincronizar_com_suite():
     """Consulta os processos no SUITE e atualiza as etapas automaticamente respeitando as regras do ISGH."""
     conn = conectar_dados()
     cur = conn.cursor()
-    cur.execute("SELECT numero, nup, etapa_atual FROM processos ORDER BY numero ASC")
+    cur.execute(
+        "SELECT numero, nup, etapa_atual, COALESCE(concluido, 0) AS concluido FROM processos ORDER BY numero ASC"
+    )
     processos = [dict(r) for r in cur.fetchall()]
 
     atualizados = 0
@@ -413,6 +490,9 @@ def sincronizar_com_suite():
     falhas = 0
 
     for proc in processos:
+        if proc.get("concluido"):
+            preservados += 1
+            continue
         digits = "".join(filter(str.isdigit, proc["nup"] or ""))
         if not digits:
             preservados += 1
@@ -563,6 +643,23 @@ class PainelRequestHandler(http.server.SimpleHTTPRequestHandler):
                 self._enviar_json(resultado)
             except ValueError as err:
                 self._enviar_json({"error": str(err)}, status=400)
+            except LookupError as err:
+                self._enviar_json({"error": str(err)}, status=404)
+            return
+
+        if self.path == "/api/processos/concluir":
+            try:
+                numero = int(payload.get("numero"))
+            except (TypeError, ValueError):
+                self._enviar_json({"error": "Informe o número do processo."}, status=400)
+                return
+
+            concluido = bool(payload.get("concluido", True))
+            nota = str(payload.get("nota", "")).strip()
+
+            try:
+                resultado = definir_conclusao_processo(numero, concluido, nota)
+                self._enviar_json(resultado)
             except LookupError as err:
                 self._enviar_json({"error": str(err)}, status=404)
             return

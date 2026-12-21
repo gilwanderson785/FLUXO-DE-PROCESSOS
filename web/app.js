@@ -46,27 +46,42 @@ const ROTULOS_TIPO_MOVIMENTO = {
   AVANCO:              "Avanço de Etapa",
   MANUAL:              "Movimentação",
   SUITE:               "Consulta SUITE",
+  CONCLUSAO:           "Movido p/ Concluídos",
+  REATIVACAO:          "Reativado na Esteira",
 };
 
-// Carga padrão dos 16 processos (paleta derivada do Manual de Identidade Visual SESA/CE 2023–2026)
+// Carga padrão dos 17 processos (paleta derivada do Manual de Identidade Visual SESA/CE 2023–2026)
 let PROCESSOS = [
-  { num: 1,  sigla: "HUC",  titulo: "Aditivo de supressão do HUC",         nup: "24001.074236/2026-88",  etapaAtual: 9,  unidadeAtual: "SESA/COCGE",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#008241", corCarro: "#008241", corCarroSec: "#45b16e", ultimaNota: null },
-  { num: 2,  sigla: "UPAs", titulo: "Aditivo de supressão UPAs",           nup: "24001.095818/2026-06",  etapaAtual: 12, unidadeAtual: "SESA/SEAFI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#1c7e8c", corCarro: "#4ec6e0", corCarroSec: "#87d1e6", ultimaNota: null },
-  { num: 3,  sigla: "HGWA", titulo: "Aditivo de supressão HGWA",           nup: "24001.095810/2026-31",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#26a737", corCarro: "#26a737", corCarroSec: "#5db12f", ultimaNota: null },
-  { num: 4,  sigla: "HRVJ", titulo: "Aditivo de aporte HRVJ",              nup: "24001.097527/2026-44",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#e06a0c", corCarro: "#f59c00", corCarroSec: "#fccf05", ultimaNota: null },
-  { num: 5,  sigla: "HRSC", titulo: "Aditivo de aporte HRSC",              nup: "24001.097257/2026-71",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#2a7050", corCarro: "#45b16e", corCarroSec: "#87d1e6", ultimaNota: null },
-  { num: 6,  sigla: "HRN",  titulo: "Aditivo de aporte HRN",               nup: "24001.097269/2026-04",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#b87400", corCarro: "#e4a500", corCarroSec: "#fccf05", ultimaNota: null },
-  { num: 7,  sigla: "HRC",  titulo: "Aditivo de aporte HRC",               nup: "24001.097647/2026-41",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#d95b00", corCarro: "#e94f0e", corCarroSec: "#f59c00", ultimaNota: null },
-  { num: 8,  sigla: "HRVJ", titulo: "Aditivo de prorrogação HRVJ",         nup: "24001.103592/2026-16",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 15m",    statusNivel: "warning",  corBox: "#c73d06", corCarro: "#e94f0e", corCarroSec: "#e1b77e", ultimaNota: null },
-  { num: 9,  sigla: "HRSC", titulo: "Aditivo de prorrogação HRSC",         nup: "24001.104383/2026-90",  etapaAtual: 1,  unidadeAtual: "Superintendência", permanencia: "02 dias 18h 03m",    statusNivel: "normal",   corBox: "#2a7050", corCarro: "#45b16e", corCarroSec: "#87d1e6", ultimaNota: null },
-  { num: 10, sigla: "HRN",  titulo: "Aditivo de prorrogação HRN",          nup: "24001.103372/2026-92",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 10m",    statusNivel: "warning",  corBox: "#1b7a68", corCarro: "#2db39e", corCarroSec: "#4ec6e0", ultimaNota: null },
-  { num: 11, sigla: "UPAs", titulo: "Aditivo de prorrogação UPAs",         nup: "24001.102427/2026-47",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 00h 59m",    statusNivel: "critical", corBox: "#9e5c2b", corCarro: "#c68b66", corCarroSec: "#f1e4b2", ultimaNota: null },
-  { num: 12, sigla: "CCC",  titulo: "Aditivo de prorrogação CCC",          nup: "24001.102426/2026-01",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 01h 03m",    statusNivel: "critical", corBox: "#198798", corCarro: "#56a7b2", corCarroSec: "#87d1e6", ultimaNota: null },
-  { num: 13, sigla: "HELV", titulo: "Aditivo de prorrogação HELV",         nup: "24001.102424/2026-11",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 01h 00m",    statusNivel: "critical", corBox: "#457d1f", corCarro: "#5db12f", corCarroSec: "#fccf05", ultimaNota: null },
-  { num: 14, sigla: "HGWA", titulo: "Aditivo de prorrogação HGWA",         nup: "24001.101977/2026-49",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "09 dias 14h 54m",    statusNivel: "critical", corBox: "#a66800", corCarro: "#fccf05", corCarroSec: "#f1e4b2", ultimaNota: null },
-  { num: 15, sigla: "HRC",  titulo: "Aditivo de prorrogação HRC",          nup: "24001.102890/2026-99",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 11m",    statusNivel: "warning",  corBox: "#0e8a42", corCarro: "#0ab14b", corCarroSec: "#4ec6e0", ultimaNota: null },
-  { num: 16, sigla: "HELV", titulo: "Aditivo de alteração de perfil HELV", nup: "",                      etapaAtual: 18, unidadeAtual: "SESA/SEAFI",       permanencia: "Atualização manual", statusNivel: "normal",   corBox: "#7d6230", corCarro: "#be9b5f", corCarroSec: "#f1e4b2", ultimaNota: null },
+  { num: 1,  sigla: "HUC",  titulo: "Aditivo de supressão do HUC",         nup: "24001.074236/2026-88",  etapaAtual: 9,  unidadeAtual: "SESA/COCGE",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#008241", corCarro: "#008241", corCarroSec: "#45b16e", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 2,  sigla: "UPAs", titulo: "Aditivo de supressão UPAs",           nup: "24001.095818/2026-06",  etapaAtual: 12, unidadeAtual: "SESA/SEAFI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#1c7e8c", corCarro: "#4ec6e0", corCarroSec: "#87d1e6", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 3,  sigla: "HGWA", titulo: "Aditivo de supressão HGWA",           nup: "24001.095810/2026-31",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#26a737", corCarro: "#26a737", corCarroSec: "#5db12f", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 4,  sigla: "HRVJ", titulo: "Aditivo de aporte HRVJ",              nup: "24001.097527/2026-44",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#e06a0c", corCarro: "#f59c00", corCarroSec: "#fccf05", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 5,  sigla: "HRSC", titulo: "Aditivo de aporte HRSC",              nup: "24001.097257/2026-71",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#2a7050", corCarro: "#45b16e", corCarroSec: "#87d1e6", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 6,  sigla: "HRN",  titulo: "Aditivo de aporte HRN",               nup: "24001.097269/2026-04",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#b87400", corCarro: "#e4a500", corCarroSec: "#fccf05", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 7,  sigla: "HRC",  titulo: "Aditivo de aporte HRC",               nup: "24001.097647/2026-41",  etapaAtual: 14, unidadeAtual: "SESA/SEPGI",       permanencia: "Aguardando SUITE",   statusNivel: "normal",   corBox: "#d95b00", corCarro: "#e94f0e", corCarroSec: "#f59c00", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 8,  sigla: "HRVJ", titulo: "Aditivo de prorrogação HRVJ",         nup: "24001.103592/2026-16",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 15m",    statusNivel: "warning",  corBox: "#c73d06", corCarro: "#e94f0e", corCarroSec: "#e1b77e", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 9,  sigla: "HRSC", titulo: "Aditivo de prorrogação HRSC",         nup: "24001.104383/2026-90",  etapaAtual: 1,  unidadeAtual: "Superintendência", permanencia: "02 dias 18h 03m",    statusNivel: "normal",   corBox: "#2a7050", corCarro: "#45b16e", corCarroSec: "#87d1e6", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 10, sigla: "HRN",  titulo: "Aditivo de prorrogação HRN",          nup: "24001.103372/2026-92",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 10m",    statusNivel: "warning",  corBox: "#1b7a68", corCarro: "#2db39e", corCarroSec: "#4ec6e0", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 11, sigla: "UPAs", titulo: "Aditivo de prorrogação UPAs",         nup: "24001.102427/2026-47",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 00h 59m",    statusNivel: "critical", corBox: "#9e5c2b", corCarro: "#c68b66", corCarroSec: "#f1e4b2", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 12, sigla: "CCC",  titulo: "Aditivo de prorrogação CCC",          nup: "24001.102426/2026-01",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 01h 03m",    statusNivel: "critical", corBox: "#198798", corCarro: "#56a7b2", corCarroSec: "#87d1e6", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 13, sigla: "HELV", titulo: "Aditivo de prorrogação HELV",         nup: "24001.102424/2026-11",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "08 dias 01h 00m",    statusNivel: "critical", corBox: "#457d1f", corCarro: "#5db12f", corCarroSec: "#fccf05", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 14, sigla: "HGWA", titulo: "Aditivo de prorrogação HGWA",         nup: "24001.101977/2026-49",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "09 dias 14h 54m",    statusNivel: "critical", corBox: "#a66800", corCarro: "#fccf05", corCarroSec: "#f1e4b2", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 15, sigla: "HRC",  titulo: "Aditivo de prorrogação HRC",          nup: "24001.102890/2026-99",  etapaAtual: 4,  unidadeAtual: "ISGH (E-mail)",    permanencia: "03 dias 21h 11m",    statusNivel: "warning",  corBox: "#0e8a42", corCarro: "#0ab14b", corCarroSec: "#4ec6e0", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 16, sigla: "HELV", titulo: "Aditivo de alteração de perfil HELV", nup: "",                      etapaAtual: 18, unidadeAtual: "SESA/SEAFI",       permanencia: "Atualização manual", statusNivel: "normal",   corBox: "#7d6230", corCarro: "#be9b5f", corCarroSec: "#f1e4b2", ultimaNota: null, concluido: false, concluidoEm: "", notaConclusao: "" },
+  { num: 17, sigla: "HRI",  titulo: "Prorrogação do Contrato de Gestão nº 02/2025 – Hospital Regional de Itapipoca – HRI", nup: "24001.082980/2026-56", etapaAtual: 21, unidadeAtual: "CASA CIVIL", permanencia: "Concluído", statusNivel: "normal", corBox: "#008241", corCarro: "#26a737", corCarroSec: "#4ec6e0", ultimaNota: null, concluido: true, concluidoEm: "21/12/2026", notaConclusao: "Prorrogação do Contrato de Gestão nº 02/2025 – HRI" },
 ];
+
+// Estado de preferências visuais e gerenciamento de concluídos
+const configPainel = {
+  exibirConcluidosNaEsteira: false,
+  abaConcluidosRecolhida: false,
+  filtroLista: "todos",
+  assinaturaEsteira: "",
+};
+
+function deveExibirNaEsteira(proc) {
+  return !proc.concluido || configPainel.exibirConcluidosNaEsteira;
+}
 
 let historicoLocal = [];
 let servidorAtivo = false;
@@ -795,6 +810,9 @@ async function carregarEstadoNuvem(semearSeVazio = false) {
           permanencia: p.permanencia,
           statusNivel: p.statusNivel,
           ultimaNota: p.ultimaNota || null,
+          concluido: Boolean(p.concluido),
+          concluidoEm: p.concluidoEm || "",
+          notaConclusao: p.notaConclusao || "",
         };
       });
       const agoraIso = new Date().toISOString();
@@ -819,7 +837,28 @@ async function carregarEstadoNuvem(semearSeVazio = false) {
   const correcoesNuvem = [];
   PROCESSOS.forEach((proc) => {
     const item = Array.isArray(mapa) ? mapa[proc.num] : mapa[String(proc.num)];
-    if (!item) return;
+    if (!item) {
+      if (semearSeVazio) {
+        correcoesNuvem.push(
+          fetch(`${firebaseBaseUrl}/painel/v2/processos/${proc.num}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              num: proc.num,
+              etapaAtual: proc.etapaAtual,
+              unidadeAtual: obterUnidadePorEtapa(proc.etapaAtual),
+              permanencia: proc.permanencia,
+              statusNivel: proc.statusNivel,
+              ultimaNota: proc.ultimaNota || null,
+              concluido: Boolean(proc.concluido),
+              concluidoEm: proc.concluidoEm || "",
+              notaConclusao: proc.notaConclusao || "",
+            }),
+          }).catch(() => {})
+        );
+      }
+      return;
+    }
     const etapaNorm = normalizarEtapaLegada(item.etapaAtual, item.unidadeAtual);
     if (ETAPAS_INFO[etapaNorm]) {
       proc.etapaAtual = etapaNorm;
@@ -827,6 +866,11 @@ async function carregarEstadoNuvem(semearSeVazio = false) {
       if (item.permanencia) proc.permanencia = item.permanencia;
       if (item.statusNivel) proc.statusNivel = item.statusNivel;
       proc.ultimaNota = item.ultimaNota || null;
+      if (item.concluido !== undefined && item.concluido !== null) {
+        proc.concluido = Boolean(item.concluido);
+        proc.concluidoEm = item.concluidoEm || "";
+        proc.notaConclusao = item.notaConclusao || "";
+      }
 
       if (etapaNorm !== Number(item.etapaAtual)) {
         correcoesNuvem.push(
@@ -840,6 +884,9 @@ async function carregarEstadoNuvem(semearSeVazio = false) {
               permanencia: proc.permanencia,
               statusNivel: proc.statusNivel,
               ultimaNota: proc.ultimaNota || null,
+              concluido: Boolean(proc.concluido),
+              concluidoEm: proc.concluidoEm || "",
+              notaConclusao: proc.notaConclusao || "",
             }),
           }).catch(() => {})
         );
@@ -876,6 +923,9 @@ async function salvarMovimentacaoNuvem(proc, etapaOrigem, novaEtapa, tipoMov, ju
     permanencia: proc.permanencia,
     statusNivel: proc.statusNivel,
     ultimaNota: nota,
+    concluido: Boolean(proc.concluido),
+    concluidoEm: proc.concluidoEm || "",
+    notaConclusao: proc.notaConclusao || "",
   };
 
   const respProc = await fetch(`${firebaseBaseUrl}/painel/v2/processos/${proc.num}.json`, {
@@ -897,6 +947,68 @@ async function salvarMovimentacaoNuvem(proc, etapaOrigem, novaEtapa, tipoMov, ju
     justificativa: just,
     protocolo: prot,
     data_hora: new Date().toLocaleString("pt-BR"),
+    criado_em: agoraIso,
+  };
+
+  await Promise.all([
+    fetch(`${firebaseBaseUrl}/painel/v2/historico.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entradaHistorico),
+    }),
+    fetch(`${firebaseBaseUrl}/painel/v2/meta.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ultimaAtualizacao: agoraIso,
+        ultimaAtualizacaoTexto: agoraTexto,
+      }),
+    }),
+  ]);
+
+  ultimaAtualizacaoNuvem = agoraIso;
+}
+
+async function salvarConclusaoNuvem(proc, concluido, nota = "") {
+  const agoraIso = new Date().toISOString();
+  const agoraTexto = formatarHorarioAtual();
+  const dataHoraBr = new Date().toLocaleString("pt-BR");
+
+  const payloadProc = {
+    num: proc.num,
+    etapaAtual: proc.etapaAtual,
+    unidadeAtual: obterUnidadePorEtapa(proc.etapaAtual),
+    permanencia: proc.permanencia,
+    statusNivel: proc.statusNivel,
+    ultimaNota: proc.ultimaNota || null,
+    concluido: Boolean(concluido),
+    concluidoEm: concluido ? dataHoraBr : "",
+    notaConclusao: concluido ? nota : "",
+  };
+
+  const respProc = await fetch(`${firebaseBaseUrl}/painel/v2/processos/${proc.num}.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payloadProc),
+  });
+
+  if (!respProc.ok) {
+    throw new Error("Não foi possível salvar na nuvem. Verifique as regras do Firebase.");
+  }
+
+  const entradaHistorico = {
+    processo_numero: proc.num,
+    sigla: proc.sigla,
+    etapa_origem: proc.etapaAtual,
+    etapa_destino: proc.etapaAtual,
+    tipo_movimento: concluido ? "CONCLUSAO" : "REATIVACAO",
+    justificativa:
+      nota ||
+      (concluido
+        ? "Processo movido para a aba de Processos Concluídos."
+        : "Processo reativado na Esteira de Tramitação."),
+    protocolo: proc.nup || "",
+    data_hora: dataHoraBr,
     criado_em: agoraIso,
   };
 
@@ -973,6 +1085,11 @@ async function carregarProcessosDoServidor() {
       p.responsavel = r.responsavel || p.responsavel;
       p.permanencia = r.permanencia || p.permanencia;
       p.statusNivel = r.status_nivel || p.statusNivel;
+      if (r.concluido !== undefined && r.concluido !== null) {
+        p.concluido = Boolean(r.concluido);
+        p.concluidoEm = r.concluido_em || "";
+        p.notaConclusao = r.nota_conclusao || "";
+      }
 
       if (r.ultima_justificativa && (p.etapaAtual === 4 || p.etapaAtual === 17) && r.ultima_etapa_registrada === p.etapaAtual) {
         p.ultimaNota = {
@@ -1010,6 +1127,11 @@ function carregarEstadoLocal() {
           proc.etapaAtual = etapaNorm;
           proc.unidadeAtual = obterUnidadePorEtapa(etapaNorm);
           proc.ultimaNota = item.ultimaNota || null;
+          if (item.concluido !== undefined && item.concluido !== null) {
+            proc.concluido = Boolean(item.concluido);
+            proc.concluidoEm = item.concluidoEm || "";
+            proc.notaConclusao = item.notaConclusao || "";
+          }
         }
       });
     }
@@ -1028,6 +1150,9 @@ function salvarEstadoLocal(num, etapaOrigem, etapaDestino, tipoMov, just, prot) 
       num: p.num,
       etapaAtual: p.etapaAtual,
       ultimaNota: p.ultimaNota,
+      concluido: Boolean(p.concluido),
+      concluidoEm: p.concluidoEm || "",
+      notaConclusao: p.notaConclusao || "",
     }));
     localStorage.setItem("sesa_aditivos_estado_v3", JSON.stringify(dados));
 
@@ -1094,6 +1219,74 @@ async function moverDireto(procNum, novaEtapa, tipoMov, just = "") {
   }
 }
 
+async function definirConclusaoProcesso(procNum, concluido, nota = "") {
+  const proc = PROCESSOS.find((p) => p.num === procNum);
+  if (!proc) return;
+
+  const novoEstado = Boolean(concluido);
+  if (Boolean(proc.concluido) === novoEstado) return;
+
+  const notaFinal = novoEstado ? (nota || proc.notaConclusao || "") : "";
+  const agoraBr = new Date().toLocaleString("pt-BR");
+
+  try {
+    if (servidorAtivo) {
+      const resp = await fetch("/api/processos/concluir", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          numero: proc.num,
+          concluido: novoEstado,
+          nota: notaFinal,
+        }),
+      });
+      if (!resp.ok) {
+        const erro = await resp.json().catch(() => ({}));
+        throw new Error(erro.error || "Não foi possível atualizar o status de conclusão.");
+      }
+      const resDados = await resp.json().catch(() => ({}));
+      proc.concluido = novoEstado;
+      proc.concluidoEm = novoEstado ? (resDados.concluidoEm || agoraBr) : "";
+      proc.notaConclusao = notaFinal;
+    } else if (nuvemAtiva) {
+      await salvarConclusaoNuvem(proc, novoEstado, notaFinal);
+      proc.concluido = novoEstado;
+      proc.concluidoEm = novoEstado ? agoraBr : "";
+      proc.notaConclusao = notaFinal;
+    } else {
+      proc.concluido = novoEstado;
+      proc.concluidoEm = novoEstado ? agoraBr : "";
+      proc.notaConclusao = notaFinal;
+    }
+
+    const tipoHist = novoEstado ? "CONCLUSAO" : "REATIVACAO";
+    const justHist =
+      notaFinal ||
+      (novoEstado
+        ? "Processo movido para a aba de Processos Concluídos."
+        : "Processo reativado na Esteira de Tramitação.");
+
+    salvarEstadoLocal(proc.num, proc.etapaAtual, proc.etapaAtual, tipoHist, justHist, proc.nup || "");
+
+    if (novoEstado && !configPainel.exibirConcluidosNaEsteira && carrinhoControleRapido === proc.num) {
+      fecharControleRapido();
+    }
+
+    atualizarHorarioSync(formatarHorarioAtual());
+    renderizarTudo({ animarCarrinhos: false });
+    renderizarListaProcessosConfig();
+
+    mostrarToast(
+      novoEstado
+        ? `Processo #${proc.num} (${proc.sigla}) movido para Processos Concluídos.`
+        : `Processo #${proc.num} (${proc.sigla}) devolvido para a Esteira de Tramitação.`,
+      "success"
+    );
+  } catch (err) {
+    mostrarToast(err.message || "Erro ao atualizar status do processo.", "error");
+  }
+}
+
 /* ==========================================================================
    Renderização da Grade e Cards
    ========================================================================== */
@@ -1118,13 +1311,34 @@ function gerarSvgCarroF1(numero, corPrimaria, corSecundaria) {
   `;
 }
 
+function obterAssinaturaEsteira() {
+  return PROCESSOS.filter(deveExibirNaEsteira)
+    .map((p) => `${p.num}:${p.concluido ? 1 : 0}`)
+    .join("|");
+}
+
 function construirGrade() {
   const tbody = document.getElementById("gridBody");
+  if (!tbody) return;
   tbody.innerHTML = "";
   gsapMotion.elementosCarrinho.clear();
   gsapMotion.etapasRenderizadas.clear();
 
-  PROCESSOS.forEach((proc) => {
+  const visiveis = PROCESSOS.filter(deveExibirNaEsteira);
+  configPainel.assinaturaEsteira = obterAssinaturaEsteira();
+
+  if (visiveis.length === 0) {
+    const trVazia = document.createElement("tr");
+    trVazia.innerHTML = `
+      <td class="track-empty-cell" colspan="${COLUNAS_STEPS.length + 2}">
+        Todos os processos já foram concluídos.
+      </td>
+    `;
+    tbody.appendChild(trVazia);
+    return;
+  }
+
+  visiveis.forEach((proc) => {
     const tr = document.createElement("tr");
     tr.className = "tr-process";
     tr.id = `row-proc-${proc.num}`;
@@ -1185,9 +1399,11 @@ function sincronizarSelecaoCarrinho() {
 }
 
 function atualizarPosicoesCarrinhos({ animar = true } = {}) {
-  // 1. Identifica carrinhos que mudaram de etapa
+  const visiveis = PROCESSOS.filter(deveExibirNaEsteira);
+
+  // 1. Identifica carrinhos visíveis que mudaram de etapa
   const movimentos = [];
-  PROCESSOS.forEach((proc) => {
+  visiveis.forEach((proc) => {
     const etapaAnterior = gsapMotion.etapasRenderizadas.get(proc.num);
     if (etapaAnterior !== undefined && etapaAnterior !== proc.etapaAtual) {
       movimentos.push({
@@ -1200,7 +1416,7 @@ function atualizarPosicoesCarrinhos({ animar = true } = {}) {
   });
 
   // 2. Atualiza trilhas, posiciona os carrinhos reutilizados e badges sem nunca ocultar o elemento
-  PROCESSOS.forEach((proc) => {
+  visiveis.forEach((proc) => {
     COLUNAS_STEPS.forEach((stepNum) => {
       const cell = document.getElementById(`cell-${proc.num}-${stepNum}`);
       if (!cell) return;
@@ -1264,9 +1480,22 @@ function atualizarPosicoesCarrinhos({ animar = true } = {}) {
 
 function construirCardsSituacao(movidosSet = null) {
   const container = document.getElementById("statusCardsContainer");
+  if (!container) return;
   container.innerHTML = "";
 
-  PROCESSOS.forEach((proc) => {
+  const ativos = PROCESSOS.filter((proc) => !proc.concluido);
+
+  if (ativos.length === 0) {
+    container.innerHTML = `
+      <div class="completed-empty">
+        Nenhum processo em andamento no momento.
+      </div>
+    `;
+    atualizarKpisHero();
+    return;
+  }
+
+  ativos.forEach((proc) => {
     const isIsgh = proc.etapaAtual === 4 || proc.etapaAtual === 17;
     const foiMovido = Boolean(movidosSet && movidosSet.has(proc.num));
     let cardClass = "status-card";
@@ -1346,6 +1575,9 @@ function construirCardsSituacao(movidosSet = null) {
           <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalMovimentoGenerico(${proc.num})">
             Movimentar
           </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="definirConclusaoProcesso(${proc.num}, true)">
+            ✓ Mover p/ Concluídos
+          </button>
           ${acoesExtras}
         </div>
       </div>
@@ -1374,30 +1606,94 @@ function construirCardsSituacao(movidosSet = null) {
   atualizarKpisHero();
 }
 
+function construirSecaoConcluidos() {
+  const container = document.getElementById("completedCardsContainer");
+  const badge = document.getElementById("completedCountBadge");
+  if (!container) return;
+
+  const concluidos = PROCESSOS.filter((p) => p.concluido);
+  if (badge) {
+    badge.textContent =
+      concluidos.length === 1 ? "1 concluído" : `${concluidos.length} concluídos`;
+  }
+
+  if (concluidos.length === 0) {
+    container.innerHTML = `
+      <div class="completed-empty">
+        Nenhum processo concluído até o momento.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = concluidos
+    .map((proc) => {
+      const nomeEtapa = ETAPAS_INFO[proc.etapaAtual]?.nome || `Etapa ${proc.etapaAtual}`;
+      const dataInfo = proc.concluidoEm ? `Concluído em ${proc.concluidoEm}` : "Processo finalizado";
+      return `
+        <article class="completed-card" data-proc-num="${proc.num}">
+          <div class="completed-card-left">
+            <div class="status-card-num" style="background-color: ${escaparHtml(proc.corBox)};">${proc.num}</div>
+            <div class="completed-car-mini" aria-hidden="true">
+              ${gerarSvgCarroF1(proc.num, proc.corCarro, proc.corCarroSec)}
+            </div>
+          </div>
+          <div class="completed-card-body">
+            <div class="completed-card-top">
+              <span class="status-card-title">${escaparHtml(proc.titulo)}</span>
+              <span class="completed-badge-done">✓ Concluído • 100%</span>
+            </div>
+            <div class="status-card-meta">
+              ${proc.nup ? `NUP: <strong>${escaparHtml(proc.nup)}</strong>` : "<strong>Registro manual</strong>"} • Última etapa: <strong>${escaparHtml(nomeEtapa)}</strong>
+            </div>
+            <div class="completed-card-actions">
+              <span class="completed-timestamp">${escaparHtml(dataInfo)}</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="definirConclusaoProcesso(${proc.num}, false)">
+                ↩ Voltar p/ Esteira
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
 function atualizarKpisHero() {
   const totalEl = document.getElementById("kpiTotal");
+  const compEl = document.getElementById("kpiCompleted");
   const isghEl = document.getElementById("kpiIsgh");
   const warnEl = document.getElementById("kpiWarning");
   const critEl = document.getElementById("kpiCritical");
 
+  const ativos = PROCESSOS.filter((p) => !p.concluido);
+  const concluidos = PROCESSOS.filter((p) => p.concluido);
+
   if (totalEl) totalEl.textContent = String(PROCESSOS.length);
+  if (compEl) compEl.textContent = String(concluidos.length);
   if (isghEl) {
     isghEl.textContent = String(
-      PROCESSOS.filter((p) => p.etapaAtual === 4 || p.etapaAtual === 17).length
+      ativos.filter((p) => p.etapaAtual === 4 || p.etapaAtual === 17).length
     );
   }
   if (warnEl) {
-    warnEl.textContent = String(PROCESSOS.filter((p) => p.statusNivel === "warning").length);
+    warnEl.textContent = String(ativos.filter((p) => p.statusNivel === "warning").length);
   }
   if (critEl) {
-    critEl.textContent = String(PROCESSOS.filter((p) => p.statusNivel === "critical").length);
+    critEl.textContent = String(ativos.filter((p) => p.statusNivel === "critical").length);
   }
 }
 
 function renderizarTudo({ animarCarrinhos = true } = {}) {
+  const novaAssinatura = obterAssinaturaEsteira();
+  if (novaAssinatura !== configPainel.assinaturaEsteira) {
+    construirGrade();
+  }
   const movimentos = atualizarPosicoesCarrinhos({ animar: animarCarrinhos });
   const movidosSet = movimentos.length > 0 ? new Set(movimentos.map((m) => m.proc.num)) : null;
+  construirSecaoConcluidos();
   construirCardsSituacao(movidosSet);
+  atualizarKpisHero();
   atualizarControleRapido();
 }
 
@@ -1505,6 +1801,11 @@ function atualizarControleRapido() {
     btnAv.disabled = true;
     btnAv.textContent = "Fim →";
   }
+
+  const btnConc = document.getElementById("btnQuickConcluir");
+  if (btnConc) {
+    btnConc.textContent = proc.concluido ? "↩ Voltar p/ Esteira" : "✓ Mover p/ Concluídos";
+  }
 }
 
 function fecharControleRapido() {
@@ -1552,6 +1853,14 @@ function abrirModalDoControleRapido() {
   const num = carrinhoControleRapido;
   fecharControleRapido();
   if (num) abrirModalMovimentoGenerico(num);
+}
+
+async function alternarConclusaoDoControleRapido() {
+  const num = carrinhoControleRapido;
+  if (!num) return;
+  const proc = PROCESSOS.find((p) => p.num === num);
+  if (!proc) return;
+  await definirConclusaoProcesso(proc.num, !proc.concluido);
 }
 
 /* ==========================================================================
@@ -1610,11 +1919,14 @@ function toggleCustomSelect(id) {
 }
 
 function renderizarConteudoProcessoSelect(p) {
+  const statusPill = p.concluido
+    ? `<span class="cselect-stage-pill" style="color: var(--accent-ink); border-color: var(--brand);">✓ Concluído</span>`
+    : `<span class="cselect-stage-pill">Etapa ${p.etapaAtual}</span>`;
   return `
     <span class="cselect-car-badge" style="background-color: ${escaparHtml(p.corBox)};">${p.num}</span>
     <span class="cselect-proc-info">
       <span class="cselect-proc-sigla">${escaparHtml(p.sigla)}</span>
-      <span class="cselect-stage-pill">Etapa ${p.etapaAtual}</span>
+      ${statusPill}
       <span class="cselect-proc-nup">${p.nup ? escaparHtml(p.nup) : "Manual"}</span>
     </span>
   `;
@@ -1810,7 +2122,8 @@ function abrirModalMovimento(procNum, etapaDestino, tipo) {
 }
 
 function abrirModalMovimentoGenerico(procNum = null) {
-  const procInicial = procNum ? PROCESSOS.find((p) => p.num === procNum) : PROCESSOS[0];
+  const padraoAtivo = PROCESSOS.find((p) => !p.concluido) || PROCESSOS[0];
+  const procInicial = procNum ? PROCESSOS.find((p) => p.num === procNum) : padraoAtivo;
   if (!procInicial) return;
 
   modalState.tipoMovimento = "MANUAL";
@@ -1894,14 +2207,20 @@ async function abrirHistoricoModal() {
     .map((h) => {
       const tipo = h.tipo_movimento || "MANUAL";
       const rotulo = ROTULOS_TIPO_MOVIMENTO[tipo] || "Movimentação";
-      const isRetorno = tipo.includes("RETORNO");
+      const isRetorno = tipo.includes("RETORNO") || tipo === "REATIVACAO";
       const sigla = h.sigla ? ` (${escaparHtml(h.sigla)})` : "";
+      const mesmaEtapa =
+        (tipo === "CONCLUSAO" || tipo === "REATIVACAO") &&
+        String(h.etapa_origem ?? "") === String(h.etapa_destino ?? "");
+      const trajetoHtml = mesmaEtapa
+        ? `<strong>Etapa ${escaparHtml(h.etapa_destino)}</strong>`
+        : `Etapa ${escaparHtml(h.etapa_origem ?? "-")} ➔ <strong>Etapa ${escaparHtml(h.etapa_destino)}</strong>`;
 
       return `
         <tr>
           <td style="white-space:nowrap;">${escaparHtml(h.data_hora)}</td>
           <td><strong>#${escaparHtml(h.processo_numero)}${sigla}</strong></td>
-          <td style="white-space:nowrap;">Etapa ${escaparHtml(h.etapa_origem ?? "-")} ➔ <strong>Etapa ${escaparHtml(h.etapa_destino)}</strong></td>
+          <td style="white-space:nowrap;">${trajetoHtml}</td>
           <td><span class="history-badge ${isRetorno ? "is-return" : ""}">${escaparHtml(rotulo)}</span></td>
           <td>
             ${h.justificativa ? escaparHtml(h.justificativa) : "<span style='color: var(--color-text-muted-dark);'>—</span>"}
@@ -2238,6 +2557,10 @@ async function sincronizarSuiteDiretoNoNavegador() {
   let falhas = 0;
 
   const tarefas = PROCESSOS.map(async (proc) => {
+    if (proc.concluido) {
+      preservados += 1;
+      return;
+    }
     if (!proc.nup || !String(proc.nup).trim()) {
       manuais += 1;
       return;
@@ -2272,6 +2595,9 @@ async function sincronizarSuiteDiretoNoNavegador() {
             permanencia: proc.permanencia,
             statusNivel: proc.statusNivel,
             ultimaNota: proc.ultimaNota || null,
+            concluido: Boolean(proc.concluido),
+            concluidoEm: proc.concluidoEm || "",
+            notaConclusao: proc.notaConclusao || "",
           }),
         });
 
@@ -2324,6 +2650,9 @@ async function sincronizarSuiteDiretoNoNavegador() {
         num: p.num,
         etapaAtual: p.etapaAtual,
         ultimaNota: p.ultimaNota,
+        concluido: Boolean(p.concluido),
+        concluidoEm: p.concluidoEm || "",
+        notaConclusao: p.notaConclusao || "",
       }));
       localStorage.setItem("sesa_aditivos_estado_v3", JSON.stringify(dados));
     } catch {
@@ -2562,6 +2891,162 @@ function aplicarTema(tema, persistir = true) {
   if (btn) {
     sincronizarCamadaClipPath(btn);
   }
+
+  sincronizarBotoesTemaConfig();
+}
+
+function definirTemaPelaConfig(tema) {
+  aplicarTema(tema === "dark" ? "dark" : "light", true);
+}
+
+function sincronizarBotoesTemaConfig() {
+  const escuro = obterTemaAtual() === "dark";
+  const btnClaro = document.getElementById("btnConfigTemaClaro");
+  const btnEscuro = document.getElementById("btnConfigTemaEscuro");
+  if (btnClaro) btnClaro.classList.toggle("is-active", !escuro);
+  if (btnEscuro) btnEscuro.classList.toggle("is-active", escuro);
+}
+
+/* ==========================================================================
+   Modal da Engrenagem (⚙ Configurações) e Aba de Processos Concluídos
+   ========================================================================== */
+
+const CONFIG_MOSTRAR_ESTEIRA_KEY = "sesa_fluxo_mostrar_concluidos_esteira";
+const CONFIG_ABA_RECOLHIDA_KEY = "sesa_fluxo_aba_concluidos_recolhida";
+
+function inicializarPreferenciasPainel() {
+  try {
+    configPainel.exibirConcluidosNaEsteira =
+      localStorage.getItem(CONFIG_MOSTRAR_ESTEIRA_KEY) === "1";
+    configPainel.abaConcluidosRecolhida =
+      localStorage.getItem(CONFIG_ABA_RECOLHIDA_KEY) === "1";
+  } catch (_) {}
+
+  const chk = document.getElementById("chkMostrarConcluidosEsteira");
+  if (chk) chk.checked = configPainel.exibirConcluidosNaEsteira;
+
+  aplicarEstadoRecolhimentoAbaConcluidos();
+}
+
+function aplicarEstadoRecolhimentoAbaConcluidos() {
+  const panel = document.querySelector("#concluidosSection .completed-panel");
+  const btn = document.getElementById("btnToggleAbaConcluidos");
+  if (!panel) return;
+
+  panel.classList.toggle("is-collapsed", configPainel.abaConcluidosRecolhida);
+  if (btn) {
+    btn.setAttribute("aria-expanded", String(!configPainel.abaConcluidosRecolhida));
+    btn.textContent = configPainel.abaConcluidosRecolhida ? "Expandir aba" : "Recolher aba";
+  }
+}
+
+function alternarVisibilidadeAbaConcluidos() {
+  configPainel.abaConcluidosRecolhida = !configPainel.abaConcluidosRecolhida;
+  try {
+    localStorage.setItem(
+      CONFIG_ABA_RECOLHIDA_KEY,
+      configPainel.abaConcluidosRecolhida ? "1" : "0"
+    );
+  } catch (_) {}
+  aplicarEstadoRecolhimentoAbaConcluidos();
+}
+
+function alternarExibicaoConcluidosEsteira(mostrar) {
+  configPainel.exibirConcluidosNaEsteira = Boolean(mostrar);
+  try {
+    localStorage.setItem(
+      CONFIG_MOSTRAR_ESTEIRA_KEY,
+      configPainel.exibirConcluidosNaEsteira ? "1" : "0"
+    );
+  } catch (_) {}
+  renderizarTudo({ animarCarrinhos: false });
+}
+
+function filtrarListaConfig(filtro) {
+  configPainel.filtroLista = filtro || "todos";
+  document.querySelectorAll("#configModal .config-filter-pill").forEach((el) => {
+    el.classList.toggle("is-active", el.dataset.filtro === configPainel.filtroLista);
+  });
+  renderizarListaProcessosConfig();
+}
+
+function renderizarListaProcessosConfig() {
+  const listEl = document.getElementById("configProcessList");
+  if (!listEl) return;
+
+  const filtrados = PROCESSOS.filter((p) => {
+    if (configPainel.filtroLista === "ativos") return !p.concluido;
+    if (configPainel.filtroLista === "concluidos") return Boolean(p.concluido);
+    return true;
+  });
+
+  if (filtrados.length === 0) {
+    listEl.innerHTML = `
+      <div class="completed-empty">
+        Nenhum processo encontrado neste filtro.
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = filtrados
+    .map((p) => {
+      const nomeEtapa = ETAPAS_INFO[p.etapaAtual]?.nome || `Etapa ${p.etapaAtual}`;
+      const nupTexto = p.nup ? `NUP: ${p.nup}` : "Atualização manual";
+      const statusTexto = p.concluido ? "✓ Na aba Concluídos" : `Na Esteira • ${nomeEtapa}`;
+      const btnAcao = p.concluido
+        ? `<button type="button" class="btn btn-secondary btn-sm" onclick="definirConclusaoProcesso(${p.num}, false)">↩ Voltar p/ Esteira</button>`
+        : `<button type="button" class="btn btn-primary btn-sm" onclick="definirConclusaoProcesso(${p.num}, true)">✓ Mover p/ Concluídos</button>`;
+
+      return `
+        <div class="config-proc-row ${p.concluido ? "is-completed" : ""}">
+          <div class="config-proc-main">
+            <span class="cselect-car-badge" style="background-color: ${escaparHtml(p.corBox)};">${p.num}</span>
+            <div class="config-proc-text">
+              <span class="config-proc-title">${escaparHtml(p.titulo)}</span>
+              <span class="config-proc-sub">${escaparHtml(nupTexto)} • ${escaparHtml(statusTexto)}</span>
+            </div>
+          </div>
+          <div class="config-proc-actions">
+            ${btnAcao}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function abrirConfigModal(foco = "") {
+  const somenteConcluidos = foco === "concluidos";
+  const modalEl = document.getElementById("configModal");
+  const kickerEl = document.getElementById("configModalKicker");
+  const tituloEl = document.getElementById("configModalTitulo");
+
+  if (modalEl) modalEl.classList.toggle("is-only-completed", somenteConcluidos);
+  if (kickerEl) {
+    kickerEl.textContent = somenteConcluidos ? "Processos Finalizados" : "Preferências e Controle";
+  }
+  if (tituloEl) {
+    tituloEl.textContent = somenteConcluidos
+      ? "Gerenciar Processos Concluídos"
+      : "Configurações do Painel";
+  }
+
+  sincronizarBotoesTemaConfig();
+  const chk = document.getElementById("chkMostrarConcluidosEsteira");
+  if (chk) chk.checked = configPainel.exibirConcluidosNaEsteira;
+
+  renderizarListaProcessosConfig();
+  animarAbrirModal("configModal");
+}
+
+function fecharConfigModal() {
+  animarFecharModal("configModal");
+}
+
+function abrirMovimentarPelaConfig() {
+  fecharConfigModal();
+  setTimeout(() => abrirModalMovimentoGenerico(), 110);
 }
 
 function alternarTema() {
@@ -2602,6 +3087,7 @@ document.addEventListener("keydown", (event) => {
       fecharTodosCustomSelects();
       return;
     }
+    fecharConfigModal();
     fecharModalMovimento();
     fecharHistoricoModal();
     fecharControleRapido();
@@ -2620,12 +3106,13 @@ document.addEventListener("click", (event) => {
   }
 });
 
-["movimentoModal", "historicoModal"].forEach((id) => {
+["configModal", "movimentoModal", "historicoModal"].forEach((id) => {
   const overlay = document.getElementById(id);
   if (!overlay) return;
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) {
-      if (id === "movimentoModal") fecharModalMovimento();
+      if (id === "configModal") fecharConfigModal();
+      else if (id === "movimentoModal") fecharModalMovimento();
       else if (id === "historicoModal") fecharHistoricoModal();
     }
   });
@@ -2633,6 +3120,7 @@ document.addEventListener("click", (event) => {
 
 document.addEventListener("DOMContentLoaded", () => {
   inicializarTema();
+  inicializarPreferenciasPainel();
   inicializarMotorAnimacao();
   inicializarBotoesClipPath();
   inicializarRelogioOhako();

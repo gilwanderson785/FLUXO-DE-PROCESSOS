@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261218-sesa-7">
-  <link rel="stylesheet" href="./styles.css?v=20261218-sesa-7">
+  <link rel="stylesheet" href="./tokens.css?v=20261221-sesa-10">
+  <link rel="stylesheet" href="./styles.css?v=20261221-sesa-10">
   <script>
     try {
       if (localStorage.getItem("sesa_fluxo_tema") === "dark") {
@@ -34,22 +34,6 @@
     </div>
 
     <div class="header-actions" data-cta="" data-header-controls="true">
-      <button
-        type="button"
-        id="btnToggleTema"
-        class="btn btn-dark ohako-clip-btn"
-        onclick="alternarTema()"
-        aria-pressed="false"
-        title="Alternar entre tema claro e tema escuro"
-      >
-        <span class="btn-layer">
-          <svg id="iconeTema" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-          </svg>
-          <span id="labelTema">Tema Escuro</span>
-        </span>
-      </button>
-
       <button type="button" id="btnBaixarImagem" class="btn btn-dark ohako-clip-btn" onclick="baixarImagemPainel()" title="Baixar imagem da esteira dos carrinhos">
         <span class="btn-layer">
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
@@ -59,21 +43,28 @@
         </span>
       </button>
 
-      <button type="button" class="btn btn-dark ohako-clip-btn" onclick="abrirModalMovimentoGenerico()">
-        <span class="btn-layer">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 10h10a5 5 0 015 5v2M3 10l6 6m-6-6l6-6"/>
-          </svg>
-          <span>Movimentar</span>
-        </span>
-      </button>
-
       <button type="button" class="btn btn-dark ohako-clip-btn" onclick="abrirHistoricoModal()">
         <span class="btn-layer">
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
           <span>Histórico</span>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        id="btnConfigPainel"
+        class="btn btn-dark ohako-clip-btn"
+        onclick="abrirConfigModal()"
+        title="Configurações: Tema Escuro/Claro, Movimentar e Processos Concluídos"
+      >
+        <span class="btn-layer">
+          <svg class="icon-gear" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+          <span>Configurações</span>
         </span>
       </button>
 
@@ -118,11 +109,15 @@
           </p>
         </div>
 
-        <!-- TELEMETRIA COMPACTA DOS 4 EIXOS DE STATUS -->
+        <!-- TELEMETRIA COMPACTA DOS 5 EIXOS DE STATUS -->
         <div class="ohako-kpi-strip" aria-label="Resumo quantitativo da esteira">
           <div class="ohako-kpi" style="--kpi-accent: var(--q-cyber); --kpi-num-color: var(--kpi-brand-text);">
             <span class="ohako-kpi-label">PROCESSOS</span>
-            <strong class="ohako-kpi-val" id="kpiTotal">16</strong>
+            <strong class="ohako-kpi-val" id="kpiTotal">17</strong>
+          </div>
+          <div class="ohako-kpi" style="--kpi-accent: var(--sesa-emerald); --kpi-num-color: var(--kpi-brand-text);">
+            <span class="ohako-kpi-label">CONCLUÍDOS</span>
+            <strong class="ohako-kpi-val" id="kpiCompleted">--</strong>
           </div>
           <div class="ohako-kpi" style="--kpi-accent: var(--q-chill); --kpi-num-color: var(--kpi-isgh-text);">
             <span class="ohako-kpi-label">NO ISGH</span>
@@ -215,6 +210,42 @@
           </div>
         </section>
 
+        <!-- ABA / SEÇÃO CENTRAL: PROCESSOS CONCLUÍDOS (ABAIXO DA ESTEIRA E ACIMA DE SITUAÇÃO ATUAL) -->
+        <section class="completed-section" id="concluidosSection" aria-label="Aba de processos concluídos">
+          <div class="completed-panel">
+            <div class="completed-panel-header">
+              <div class="completed-panel-heading-group">
+                <span class="ohako-eyebrow">PROCESSOS FINALIZADOS</span>
+                <div class="completed-title-row">
+                  <h2 class="section-heading completed-heading">Processos Concluídos</h2>
+                  <span class="completed-count-pill" id="completedCountBadge">0 concluídos</span>
+                </div>
+                <p class="section-sub">Processos com tramitação concluída</p>
+              </div>
+
+              <div class="completed-panel-actions">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="abrirConfigModal('concluidos')">
+                  ⚙ Gerenciar Concluídos
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  id="btnToggleAbaConcluidos"
+                  aria-expanded="true"
+                  aria-controls="completedSectionBody"
+                  onclick="alternarVisibilidadeAbaConcluidos()"
+                >
+                  Recolher aba
+                </button>
+              </div>
+            </div>
+
+            <div class="completed-panel-body" id="completedSectionBody">
+              <div class="completed-cards-grid" id="completedCardsContainer"></div>
+            </div>
+          </div>
+        </section>
+
         <!-- SITUAÇÃO ATUAL DOS PROCESSOS -->
         <section class="status-section" aria-label="Situação atual dos processos">
           <div class="section-header">
@@ -265,6 +296,83 @@
     </footer>
 
   </main>
+
+  <!-- MODAL: CONFIGURAÇÕES DO PAINEL (ENGRENAGEM ⚙) -->
+  <div class="modal-overlay" id="configModal" role="dialog" aria-modal="true" aria-labelledby="configModalTitulo">
+    <div class="modal-card is-wide">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="configModalKicker">Preferências e Controle</div>
+          <h3 class="modal-title" id="configModalTitulo">Configurações do Painel</h3>
+        </div>
+        <button type="button" class="modal-close" aria-label="Fechar configurações" onclick="fecharConfigModal()">
+          <span class="modal-close-bar"></span>
+          <span class="modal-close-bar"></span>
+        </button>
+      </div>
+
+      <div class="modal-body config-modal-body">
+        <!-- BLOCO 1: TEMA E MOVIMENTAÇÃO -->
+        <div class="config-grid-top" id="configGridTop">
+          <div class="config-box">
+            <span class="config-box-label">Aparência (Tema)</span>
+            <p class="config-box-desc">Alterne entre a paleta clara suave e o tema escuro em cinza grafite.</p>
+            <div class="theme-segmented" role="group" aria-label="Escolha o tema do painel">
+              <button type="button" class="theme-seg-btn" id="btnConfigTemaClaro" onclick="definirTemaPelaConfig('light')">
+                ☀ Tema Claro
+              </button>
+              <button type="button" class="theme-seg-btn" id="btnConfigTemaEscuro" onclick="definirTemaPelaConfig('dark')">
+                ☾ Tema Escuro
+              </button>
+            </div>
+          </div>
+
+          <div class="config-box">
+            <span class="config-box-label">Movimentação de Etapas</span>
+            <p class="config-box-desc">Avance ou retorne qualquer carrinho entre as 21 etapas com registro no histórico.</p>
+            <button type="button" class="btn btn-primary config-full-btn" onclick="abrirMovimentarPelaConfig()">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10h10a5 5 0 015 5v2M3 10l6 6m-6-6l6-6"/>
+              </svg>
+              <span>Movimentar Carrinho</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- OPÇÃO DE VISUALIZAÇÃO DA ESTEIRA -->
+        <label class="config-toggle-row" for="chkMostrarConcluidosEsteira">
+          <div class="config-toggle-info">
+            <strong>Exibir processos concluídos também na Esteira principal</strong>
+            <span>Desativado por padrão: ao concluir um processo, ele sai da Esteira e vai para a aba de Concluídos.</span>
+          </div>
+          <input type="checkbox" id="chkMostrarConcluidosEsteira" class="config-switch-input" onchange="alternarExibicaoConcluidosEsteira(this.checked)">
+        </label>
+
+        <!-- BLOCO 2: MOVER PROCESSOS PARA ABA DE CONCLUÍDOS -->
+        <div class="config-processes-section" id="configConcluidosBlock">
+          <div class="config-processes-header">
+            <div>
+              <span class="config-box-label">Gerenciar Aba de Concluídos</span>
+              <p class="config-box-desc">Escolha quais processos saem da Esteira e passam para a aba de Processos Concluídos.</p>
+            </div>
+            <div class="config-filter-pills" role="tablist" aria-label="Filtrar lista de processos">
+              <button type="button" class="config-filter-pill is-active" data-filtro="todos" onclick="filtrarListaConfig('todos')">Todos</button>
+              <button type="button" class="config-filter-pill" data-filtro="ativos" onclick="filtrarListaConfig('ativos')">Na Esteira</button>
+              <button type="button" class="config-filter-pill" data-filtro="concluidos" onclick="filtrarListaConfig('concluidos')">Concluídos</button>
+            </div>
+          </div>
+
+          <div class="config-process-list" id="configProcessList"></div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary ohako-clip-btn" onclick="fecharConfigModal()">
+          <span class="btn-layer">Concluir Ajustes</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: MOVIMENTAR / RETORNAR CARRINHO -->
   <div class="modal-overlay" id="movimentoModal" role="dialog" aria-modal="true" aria-labelledby="movimentoModalTitulo">
@@ -413,6 +521,9 @@
       <button type="button" class="btn btn-dark btn-sm" id="btnQuickEscolher" onclick="abrirModalDoControleRapido()">
         Escolher etapa...
       </button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnQuickConcluir" onclick="alternarConclusaoDoControleRapido()">
+        ✓ Mover p/ Concluídos
+      </button>
     </div>
   </div>
 
@@ -422,6 +533,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="./html2canvas.min.js"></script>
   <script src="./config.js?v=20261213-1"></script>
-  <script src="./app.js?v=20261218-sesa-7"></script>
+  <script src="./app.js?v=20261221-sesa-10"></script>
 </body>
 </html>
