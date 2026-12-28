@@ -5,11 +5,14 @@
    Cores Oficiais SESA: Verde (#26a737), Laranja (#f59c00), Turquesa (#2db39e), Ciano (#4ec6e0)
    ========================================================================== */
 
-/* Interpolação animável da cor de marca (CSS Houdini) */
-@property --brand {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #26a737;
+/* Fallback tipográfico com métricas ajustadas para evitar CLS na troca da Plus Jakarta Sans */
+@font-face {
+  font-family: "Plus Jakarta Fallback";
+  src: local("Segoe UI"), local("Arial");
+  ascent-override: 98.1%;
+  descent-override: 20.9%;
+  line-gap-override: 0%;
+  size-adjust: 100.5%;
 }
 
 :root {
@@ -75,7 +78,7 @@
   --kpi-bg: #ebeada;
 
   /* === SUPERFÍCIES DA ESTEIRA DE TRAMITAÇÃO (CREME / AREIA CONFORTÁVEL) === */
-  --track-panel-bg: rgba(223, 222, 206, 0.84);
+  --track-panel-bg: #e1dfd0;
   --track-panel-border: rgba(255, 255, 255, 0.52);
   --track-panel-shadow: 0 8px 24px -10px rgba(32, 30, 22, 0.12);
   --track-scroll-bg: #ebeada;
@@ -101,11 +104,10 @@
   --track-nup-fg: #4e564d;
 
   /* === CARDS, MODAIS E COMPONENTES INTERATIVOS === */
-  --card-bg: rgba(235, 234, 218, 0.86);
+  --card-bg: #e9e7d7;
   --card-border: rgba(255, 255, 255, 0.55);
   --card-hover-bg: #f1f0e2;
   --card-moved-bg: #dfecd9;
-  --card-isgh-bg: #dce9e8;
   --card-time-bg: #dfdcca;
   --card-time-critical-fg: #b33300;
   --card-time-warning-fg: #9c4c00;
@@ -168,7 +170,7 @@
   --cta-fg: #07160d;
 
   /* === TIPOGRAFIA === */
-  --font-jakarta: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --font-sans: var(--font-jakarta);
   --font-heading: var(--font-jakarta);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -186,9 +188,9 @@
   --radius-popover: 24px;
   --radius-pill: 9999px;
 
-  /* === MOLDURA FIXA DA VIEWPORT === */
-  --fw: 10px;
-  --fr: 20px;
+  /* === MOLDURA REMOVIDA (PADDING LIMPO SEM BORDA LATERAL) === */
+  --fw: 0px;
+  --fr: 0px;
 
   /* === SOMBRAS E FILTROS === */
   --shadow-2xl: 0 24px 48px -12px rgba(24, 26, 20, 0.22);
@@ -253,7 +255,7 @@ html.dark {
   --btn-card-bg: #404440;
   --kpi-bg: #353835;
 
-  --track-panel-bg: rgba(53, 56, 53, 0.92);
+  --track-panel-bg: #343734;
   --track-panel-border: #4a4e4a;
   --track-panel-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.35);
   --track-scroll-bg: #2f322f;
@@ -278,11 +280,10 @@ html.dark {
   --track-title-fg: #f2f4f2;
   --track-nup-fg: #b8bfb8;
 
-  --card-bg: rgba(53, 56, 53, 0.92);
+  --card-bg: #353835;
   --card-border: #4a4e4a;
   --card-hover-bg: #3d413d;
   --card-moved-bg: #2f4333;
-  --card-isgh-bg: #2e4044;
   --card-time-bg: #404440;
   --card-time-critical-fg: #ffb89e;
   --card-time-warning-fg: #ffd98a;
@@ -327,21 +328,4 @@ html.dark {
   --shadow-card: 0 6px 20px -8px rgba(0, 0, 0, 0.30);
   --shadow-toast: 0 10px 28px rgba(0, 0, 0, 0.42);
   --shadow-bar: 0 -4px 20px rgba(0, 0, 0, 0.30);
-}
-
-@media (min-width: 640px) {
-  :root {
-    --fw: 14px;
-    --fr: 26px;
-  }
-}
-
-html {
-  transition: --brand 700ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    transition: none;
-  }
 }

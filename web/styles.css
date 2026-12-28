@@ -47,123 +47,52 @@ textarea {
 }
 
 /* ==========================================================================
-   MOLDURA NEON FIXA DA VIEWPORT (ASSINATURA OHAKO)
-   ========================================================================== */
-
-.ohako-viewport-frame {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-frame);
-  pointer-events: none;
-  border-radius: 0;
-  box-shadow: 0 0 0 100vmax var(--brand);
-  opacity: 0;
-  transition:
-    inset 520ms cubic-bezier(0.34, 1.4, 0.5, 1),
-    border-radius 520ms cubic-bezier(0.34, 1.4, 0.5, 1),
-    opacity 300ms ease;
-}
-
-html.ohako-ready .ohako-viewport-frame {
-  inset: var(--fw);
-  border-radius: var(--fr);
-  opacity: 1;
-}
-
-/* Oculta moldura durante captura de imagem */
-body.is-capturing-page .ohako-viewport-frame {
-  display: none !important;
-}
-
-/* ==========================================================================
-   NAVBAR STICKY OHAKO
+   BARRA SUPERIOR FIXA (STATUS + AÇÕES NA MESMA ALTURA)
    ========================================================================== */
 
 .ohako-nav {
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
-  pointer-events: none;
+  background-color: var(--home-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  box-shadow: 0 2px 10px -4px rgba(24, 26, 20, 0.08);
+}
+
+.ohako-nav-inner {
+  width: 100%;
+  max-width: 1840px;
+  margin: 0 auto;
+  padding-inline: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: calc(var(--fw) + 10px) calc(var(--fw) + 18px) 10px;
-}
-
-.ohako-logo-group {
-  pointer-events: auto;
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  transform-origin: top left;
-  transition: transform 500ms var(--ease-spring-strong);
-}
-
-@media (hover: hover) and (min-width: 640px) {
-  html:not(.ohako-ready) .ohako-logo-group:hover {
-    transform: scale(1.08);
-  }
-}
-
-.ohako-logo-block {
-  position: absolute;
-  top: -48px;
-  left: -48px;
-  right: -14px;
-  bottom: -10px;
-  z-index: -1;
-  border-bottom-right-radius: 10px;
-  background-color: var(--sesa-green-deep);
-  transition: background-color 500ms ease;
-}
-
-html.ohako-ready .ohako-logo-block {
-  background-color: var(--brand);
-}
-
-.ohako-logo-link {
-  display: inline-flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: #ffffff;
-  padding: 2px 4px 2px 2px;
-  transition: color 500ms ease;
-}
-
-html.ohako-ready .ohako-logo-link {
-  color: var(--cta-fg);
-}
-
-.ohako-logo-wordmark {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  -webkit-text-stroke: 0.3px currentColor;
-}
-
-.ohako-logo-sub {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.78;
-  margin-top: 2px;
+  flex-wrap: wrap;
 }
 
 .header-actions {
-  pointer-events: auto;
   position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
   justify-content: flex-end;
+}
+
+.ohako-nav .btn {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 640px) {
+  .ohako-nav .btn {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 0.84rem;
+  }
 }
 
 /* ==========================================================================
@@ -357,17 +286,17 @@ html.ohako-ready .ohako-logo-link {
   width: 100%;
   max-width: 1840px;
   margin: 0 auto;
-  padding-inline: calc(var(--fw) + 18px);
+  padding-inline: 24px;
 }
 
 /* ==========================================================================
-   HERO EDITORIAL CLARO (#ffffff)
+   HERO EDITORIAL
    ========================================================================== */
 
 .ohako-hero {
   background-color: var(--home-bg);
   color: var(--foreground);
-  padding: 12px 0 36px;
+  padding: 20px 0 28px;
 }
 
 .ohako-hero-inner {
@@ -396,7 +325,8 @@ html.ohako-ready .ohako-logo-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 11px;
+  height: 38px;
+  padding: 0 13px;
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -406,18 +336,28 @@ html.ohako-ready .ohako-logo-link {
   border: 1px solid var(--pill-border);
   background: var(--pill-bg);
   color: var(--foreground);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .ohako-nav .pill-label {
+    height: 40px;
+  }
 }
 
 .pill-label.is-status {
   background: var(--kpi-bg);
   border-color: rgba(38, 167, 55, 0.42);
   color: var(--foreground);
+  min-width: 186px;
 }
 
 .pill-label.is-mono {
   font-variant-numeric: tabular-nums;
   background: var(--kpi-bg);
   color: var(--muted);
+  min-width: 248px;
+  justify-content: center;
 }
 
 .status-dot {
@@ -478,15 +418,7 @@ html.ohako-ready .ohako-logo-link {
 }
 
 .title-boing {
-  animation: title-boing 950ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
-}
-
-@keyframes title-boing {
-  0%   { transform: translateX(-18%); opacity: 0; }
-  55%  { transform: translateX(1.6%); opacity: 1; }
-  75%  { transform: translateX(-0.9%); }
-  90%  { transform: translateX(0.35%); }
-  100% { transform: translateX(0); opacity: 1; }
+  animation: none;
 }
 
 .page-subtitle {
@@ -494,53 +426,6 @@ html.ohako-ready .ohako-logo-link {
   color: var(--muted);
   max-width: 62ch;
   line-height: 1.65;
-}
-
-/* Telemetria compacta no Hero (5 indicadores SESA) */
-.ohako-kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(92px, 1fr));
-  gap: 8px;
-}
-
-.ohako-kpi {
-  position: relative;
-  background: var(--kpi-bg);
-  color: var(--foreground);
-  border-radius: 10px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  border: 1px solid var(--border-highlight, var(--border));
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-
-.ohako-kpi::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--kpi-accent, var(--brand));
-}
-
-.ohako-kpi-label {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
-.ohako-kpi-val {
-  font-family: var(--font-heading);
-  font-size: 1.55rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: var(--kpi-num-color, var(--kpi-accent, var(--brand)));
 }
 
 /* ==========================================================================
@@ -618,10 +503,9 @@ html.ohako-ready .ohako-logo-link {
 .track-panel {
   padding: 12px;
   background: var(--track-panel-bg);
-  backdrop-filter: var(--blur-md);
-  -webkit-backdrop-filter: var(--blur-md);
   border: 1px solid var(--track-panel-border);
   box-shadow: var(--track-panel-shadow);
+  contain: layout style;
 }
 
 .track-scroll {
@@ -631,6 +515,11 @@ html.ohako-ready .ohako-logo-link {
   border: 1px solid var(--track-border);
   border-radius: 10px;
   background: var(--track-scroll-bg);
+  min-height: var(--track-min-h, 712px);
+}
+
+.track-scroll.is-hydrated {
+  min-height: 0;
 }
 
 .track-scroll::-webkit-scrollbar {
@@ -656,6 +545,11 @@ html.ohako-ready .ohako-logo-link {
 
 .track-panel.is-capturing .cell-arrival-ring {
   display: none !important;
+}
+
+.track-panel.is-capturing .f1-car-wrapper {
+  width: 58px !important;
+  height: 28px !important;
 }
 
 .track-panel.is-capturing .f1-car-wrapper.is-selected {
@@ -729,8 +623,21 @@ html.ohako-ready .ohako-logo-link {
   color: var(--cta-fg);
 }
 
-html.has-gsap .th-step-num {
-  transition: none;
+.th-step-num.is-sweeping {
+  animation:
+    step-sweep-pulse 180ms ease-out var(--sweep-go, 0ms) 1 both,
+    step-sweep-pulse 180ms ease-out var(--sweep-back, 99999ms) 1 both;
+}
+
+@keyframes step-sweep-pulse {
+  0%, 100% {
+    background-color: var(--track-step-bg);
+    color: var(--track-step-fg);
+  }
+  45% {
+    background-color: var(--brand);
+    color: var(--cta-fg);
+  }
 }
 
 .th-step-num:last-child {
@@ -793,7 +700,7 @@ html.has-gsap .th-step-num {
 }
 
 .tr-process:hover .td-process-label,
-.tr-process:hover .flow-split-bottom {
+.tr-process:hover .td-flow-split {
   background: var(--track-row-hover);
 }
 
@@ -855,27 +762,12 @@ html.has-gsap .th-step-num {
 }
 
 .td-flow-split {
-  padding: 0;
+  padding: 4px;
   border-bottom: 1px solid var(--track-border-row);
   border-right: 2px solid var(--track-border);
   background: var(--track-row-bg);
-  vertical-align: stretch;
-}
-
-.flow-split-wrapper {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 70px;
-}
-
-.flow-split-bottom {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  background: var(--track-row-bg);
+  vertical-align: middle;
+  text-align: center;
   transition: background-color var(--dur-fast) var(--ease-ui);
 }
 
@@ -885,12 +777,12 @@ html.has-gsap .th-step-num {
   font-family: var(--font-heading);
   font-size: 0.62rem;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
   padding: 4px 8px;
   min-width: 88px;
   border-radius: var(--radius-control-inner);
   border: 1px solid rgba(70, 85, 100, 0.22);
-  white-space: nowrap;
+  white-space: pre-line;
 }
 
 .stage-pill:not([class*="bg-"]):not(.is-isgh) {
@@ -914,15 +806,6 @@ html.has-gsap .th-step-num {
   background: var(--track-cell-bg);
   height: 70px;
   transition: background-color var(--dur-base) var(--ease-ui);
-}
-
-.cell-stage-inner {
-  position: relative;
-  width: 100%;
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .td-cell.isgh-manual-cell {
@@ -981,6 +864,7 @@ html.has-gsap .th-step-num {
   border: none;
   padding: 2px;
   border-radius: 8px;
+  transition: transform var(--dur-fast) var(--ease-spring);
 }
 
 .f1-car-wrapper.is-selected {
@@ -992,14 +876,11 @@ html.has-gsap .th-step-num {
 
 .f1-car-wrapper:hover {
   z-index: 25;
+  transform: translateY(-3px) scale(1.12);
 }
 
-html:not(.has-gsap) .f1-car-wrapper {
-  transition: transform var(--dur-fast) var(--ease-spring);
-}
-
-html:not(.has-gsap) .f1-car-wrapper:hover {
-  transform: translateY(-3px) scale(1.14);
+.f1-car-wrapper:active {
+  transform: translateY(-1px) scale(0.96);
 }
 
 .car-svg {
@@ -1046,8 +927,6 @@ html.dark .car-svg {
 .status-card {
   position: relative;
   background: var(--card-bg);
-  backdrop-filter: var(--blur-sm);
-  -webkit-backdrop-filter: var(--blur-sm);
   border: 1px solid var(--card-border, var(--border));
   border-left: 4px solid var(--brand);
   border-radius: var(--radius-card);
@@ -1056,6 +935,8 @@ html.dark .car-svg {
   align-items: flex-start;
   gap: 14px;
   box-shadow: var(--shadow-card);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
   transition:
     background-color var(--dur-base) var(--ease-ui),
     border-color var(--dur-base) var(--ease-ui),
@@ -1072,17 +953,16 @@ html.dark .car-svg {
   border-color: var(--brand);
 }
 
+.status-card.isgh-active {
+  border-left-color: var(--brand);
+}
+
 .status-card.critical {
   border-left-color: var(--state-error);
 }
 
 .status-card.warning {
   border-left-color: var(--state-warning);
-}
-
-.status-card.isgh-active {
-  border-left-color: var(--sesa-cyan);
-  background: var(--card-isgh-bg);
 }
 
 .status-card-num {
@@ -1176,30 +1056,42 @@ html.dark .car-svg {
 }
 
 .status-spectrum-track {
+  position: relative;
   flex: 1;
   height: 22px;
   padding: 4px 5px;
   border-radius: 8px;
   background: var(--spectrum-track-bg);
-  display: grid;
-  grid-template-columns: repeat(21, minmax(0, 1fr));
-  gap: 2px;
+  display: flex;
   align-items: stretch;
 }
 
-.status-spectrum-bar {
+.status-spectrum-bars {
+  position: relative;
+  width: 100%;
+  height: 100%;
   border-radius: var(--radius-micro);
-  background: var(--spectrum-tick-bg);
-  transition: background-color 240ms var(--ease-ui), transform 240ms var(--ease-spring);
-}
-
-.status-spectrum-bar.is-filled {
-  background: var(--bar-color, var(--brand));
-}
-
-.status-spectrum-bar.is-current {
-  background: var(--brand);
-  box-shadow: 0 0 6px rgba(38, 167, 55, 0.45);
+  background-color: var(--spectrum-tick-bg);
+  background-image: linear-gradient(
+    90deg,
+    var(--bar-color, var(--brand)) 0%,
+    var(--bar-color, var(--brand)) var(--bar-fill-pct, 0%),
+    transparent var(--bar-fill-pct, 0%)
+  );
+  -webkit-mask-image: repeating-linear-gradient(
+    90deg,
+    #000 0,
+    #000 calc(100% / 21 - 2px),
+    transparent calc(100% / 21 - 2px),
+    transparent calc(100% / 21)
+  );
+  mask-image: repeating-linear-gradient(
+    90deg,
+    #000 0,
+    #000 calc(100% / 21 - 2px),
+    transparent calc(100% / 21 - 2px),
+    transparent calc(100% / 21)
+  );
 }
 
 .status-card-progress-pct {
@@ -1249,6 +1141,8 @@ html.dark .car-svg {
   color: var(--foreground);
   padding: 40px 0 calc(36px + var(--fw));
   border-top: 1px solid var(--border);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
 }
 
 .sesa-bar-stripe {
@@ -1989,8 +1883,6 @@ html.has-gsap .toast {
 
 .completed-panel {
   background: var(--track-panel-bg);
-  backdrop-filter: var(--blur-md);
-  -webkit-backdrop-filter: var(--blur-md);
   border: 1px solid var(--track-panel-border);
   border-left: 4px solid var(--brand);
   border-radius: var(--radius-card);
@@ -2066,6 +1958,8 @@ html.has-gsap .toast {
   align-items: flex-start;
   gap: 13px;
   box-shadow: var(--shadow-card);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130px;
   transition:
     background-color var(--dur-fast) var(--ease-ui),
     border-color var(--dur-fast) var(--ease-ui);
@@ -2389,22 +2283,13 @@ html.has-gsap .toast {
    ========================================================================== */
 
 @media (max-width: 960px) {
-  .ohako-nav {
+  .ohako-nav-inner {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .ohako-logo-group {
-    align-self: flex-start;
-  }
-
   .header-actions {
     justify-content: flex-start;
-  }
-
-  .ohako-kpi-strip {
-    width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .config-grid-top {
@@ -2413,16 +2298,13 @@ html.has-gsap .toast {
 }
 
 @media (max-width: 639px) {
-  .ohako-container {
-    padding-inline: calc(var(--fw) + 12px);
+  .ohako-container,
+  .ohako-nav-inner {
+    padding-inline: 14px;
   }
 
   .ohako-nav {
-    padding: calc(var(--fw) + 8px) calc(var(--fw) + 12px) 8px;
-  }
-
-  .ohako-kpi-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px 0;
   }
 
   .status-cards-grid,

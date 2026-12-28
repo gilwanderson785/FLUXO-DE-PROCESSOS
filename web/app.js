@@ -99,24 +99,20 @@ const modalState = {
 let carrinhoControleRapido = null;
 
 /* ==========================================================================
-   Motor de Animações GSAP (Core, Timeline, Flip, Utils e Performance)
+   Motor de Animações Nativo (CSS + Web Animations API — zero dependência externa)
    ========================================================================== */
 
 const gsapMotion = {
-  ativo: false,
-  flipAtivo: false,
+  ativo: true,
   introExecutada: false,
   varreduraAtiva: false,
-  tlVarredura: null,
+  timerVarredura: null,
   mediaReduced: null,
   etapasRenderizadas: new Map(),
   elementosCarrinho: new Map(),
+  celulasCache: new Map(),
+  splitCache: new Map(),
   timersDestaqueColuna: new Map(),
-  tlQuickBar: null,
-  tlsModal: new Map(),
-  calcDuracaoMovimento: null,
-  clampInclinacao: null,
-  normalizarEtapa: null,
 };
 
 function prefereMovimentoReduzido() {
@@ -124,45 +120,12 @@ function prefereMovimentoReduzido() {
 }
 
 function podeAnimar() {
-  return gsapMotion.ativo && !prefereMovimentoReduzido();
+  return !prefereMovimentoReduzido();
 }
 
 function inicializarMotorAnimacao() {
   if (typeof window.matchMedia === "function") {
     gsapMotion.mediaReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  }
-
-  if (typeof window.gsap === "undefined") {
-    return;
-  }
-
-  gsapMotion.ativo = true;
-  document.documentElement.classList.add("has-gsap");
-
-  gsap.defaults({
-    duration: 0.45,
-    ease: "power2.out",
-  });
-
-  // Funções reutilizáveis criadas com gsap.utils (evita recriação em cada movimento)
-  gsapMotion.calcDuracaoMovimento = gsap.utils.pipe(
-    (delta) => Math.abs(delta),
-    gsap.utils.clamp(1, 20),
-    gsap.utils.mapRange(1, 20, 0.34, 0.56)
-  );
-  gsapMotion.clampInclinacao = gsap.utils.clamp(-4.2, 4.2);
-  gsapMotion.normalizarEtapa = gsap.utils.normalize(1, COLUNAS_STEPS.length);
-
-  // Estado inicial oculto via autoAlpha nos elementos flutuantes gerenciados pelo GSAP
-  ["movimentoModal", "historicoModal"].forEach((id) => {
-    const overlay = document.getElementById(id);
-    if (overlay && !overlay.classList.contains("open")) {
-      gsap.set(overlay, { autoAlpha: 0 });
-    }
-  });
-  const quickBar = document.getElementById("carQuickBar");
-  if (quickBar && !quickBar.classList.contains("open")) {
-    gsap.set(quickBar, { autoAlpha: 0, y: 20, scale: 0.95 });
   }
 }
 
@@ -172,156 +135,42 @@ function executarIntroTimeline() {
     return;
   }
   gsapMotion.introExecutada = true;
-
-  const headerPills = gsap.utils.toArray(".brand-pills .pill-label");
-  const headerTexts = gsap.utils.toArray(".page-subtitle, .ohako-kpi");
-  const headerBtns = gsap.utils.toArray(".header-actions .btn");
-  const cards = gsap.utils.toArray("#statusCardsContainer .status-card");
-
-  const tl = gsap.timeline({
-    defaults: { ease: "power3.out" },
-  });
-
-  tl.addLabel("header", 0)
-    .from(".top-header", {
-      y: -12,
-      opacity: 0,
-      duration: 0.40,
-      clearProps: "transform,opacity",
-    }, "header")
-    .from(headerPills, {
-      y: -6,
-      opacity: 0,
-      duration: 0.30,
-      stagger: 0.05,
-      clearProps: "transform,opacity",
-    }, "header+=0.06")
-    .from(headerTexts, {
-      y: 10,
-      opacity: 0,
-      duration: 0.36,
-      stagger: 0.06,
-      clearProps: "transform,opacity",
-    }, "header+=0.08")
-    .from(headerBtns, {
-      y: -6,
-      scale: 0.96,
-      opacity: 0,
-      duration: 0.32,
-      stagger: 0.04,
-      clearProps: "transform,opacity",
-    }, "header+=0.10");
-
-  // Anima o painel da esteira como um bloco único (nunca oculta linhas nem carrinhos individualmente)
-  tl.addLabel("track", "header+=0.14")
-    .from(".track-panel", {
-      y: 14,
-      opacity: 0,
-      duration: 0.42,
-      clearProps: "transform,opacity",
-    }, "track")
-    .call(() => {
-      animarVarreduraEtapas();
-    }, null, "track+=0.18");
-
-  tl.addLabel("cards", "track+=0.14")
-    .from(".section-header", {
-      y: 10,
-      opacity: 0,
-      duration: 0.34,
-      clearProps: "transform,opacity",
-    }, "cards")
-    .from(cards, {
-      y: 14,
-      opacity: 0,
-      duration: 0.36,
-      stagger: { amount: 0.28, from: "start" },
-      clearProps: "transform,opacity",
-    }, "cards+=0.05")
-    .from(".legend-row", {
-      y: 8,
-      opacity: 0,
-      duration: 0.30,
-      clearProps: "transform,opacity",
-    }, "cards+=0.18");
+  animarVarreduraEtapas();
 }
 
 function animarVarreduraEtapas() {
   if (!podeAnimar()) return;
-  const stepNums = gsap.utils.toArray(".th-step-num");
+  const stepNums = Array.from(document.querySelectorAll(".th-step-num"));
   if (!stepNums.length) return;
 
-  if (gsapMotion.tlVarredura) {
-    gsapMotion.tlVarredura.kill();
+  if (gsapMotion.timerVarredura) {
+    clearTimeout(gsapMotion.timerVarredura);
+    gsapMotion.timerVarredura = null;
   }
-  gsap.killTweensOf(stepNums);
-  stepNums.forEach((th) => th.classList.remove("is-dest-highlight"));
-  gsap.set(stepNums, { clearProps: "backgroundColor,color,transform" });
+
+  const total = stepNums.length;
+  const passoMs = 28;
+  const tempoIda = (total - 1) * passoMs + 140;
 
   gsapMotion.varreduraAtiva = true;
-
-  const tl = gsap.timeline({
-    onComplete: () => {
-      gsapMotion.varreduraAtiva = false;
-      gsapMotion.tlVarredura = null;
-      gsap.set(stepNums, { clearProps: "backgroundColor,color,transform" });
-    },
-    onInterrupt: () => {
-      gsapMotion.varreduraAtiva = false;
-      gsap.set(stepNums, { clearProps: "backgroundColor,color,transform" });
-    },
+  stepNums.forEach((th, idx) => {
+    th.classList.remove("is-dest-highlight", "is-sweeping");
+    const delayIda = idx * passoMs;
+    const delayVolta = idx < total - 1 ? tempoIda + (total - 2 - idx) * passoMs : 99999;
+    th.style.setProperty("--sweep-go", `${delayIda}ms`);
+    th.style.setProperty("--sweep-back", `${delayVolta}ms`);
   });
 
-  const cs = getComputedStyle(document.documentElement);
-  const baseBg = cs.getPropertyValue("--track-step-bg").trim() || "#e4e0ce";
-  const baseFg = cs.getPropertyValue("--track-step-fg").trim() || "#1b221d";
+  // Força reinício limpo da animação CSS
+  void stepNums[0].offsetWidth;
+  stepNums.forEach((th) => th.classList.add("is-sweeping"));
 
-  const baseVars = {
-    backgroundColor: baseBg,
-    color: baseFg,
-    scale: 1,
-  };
-
-  // Ida: 1 -> 21 piscando em sequência (base do tema -> Verde Ceará -> base do tema)
-  tl.fromTo(
-    stepNums,
-    baseVars,
-    {
-      backgroundColor: "#26a737",
-      color: "#07160d",
-      scale: 1.06,
-      duration: 0.09,
-      ease: "power2.out",
-      stagger: {
-        each: 0.028,
-        from: "start",
-        repeat: 1,
-        yoyo: true,
-      },
-    }
-  )
-  // Volta: 20 -> 1 retornando imediatamente após o 21 sem sobrepor o estado do 21/20
-  .fromTo(
-    stepNums.slice(0, -1).reverse(),
-    baseVars,
-    {
-      backgroundColor: "#26a737",
-      color: "#07160d",
-      scale: 1.06,
-      duration: 0.09,
-      ease: "power2.out",
-      immediateRender: false,
-      stagger: {
-        each: 0.028,
-        from: "start",
-        repeat: 1,
-        yoyo: true,
-      },
-    },
-    "-=0.04"
-  );
-
-  gsapMotion.tlVarredura = tl;
+  const duracaoTotal = tempoIda + (total - 1) * passoMs + 260;
+  gsapMotion.timerVarredura = setTimeout(() => {
+    stepNums.forEach((th) => th.classList.remove("is-sweeping"));
+    gsapMotion.varreduraAtiva = false;
+    gsapMotion.timerVarredura = null;
+  }, duracaoTotal);
 }
 
 function destacarColunaDestino(stepNum) {
@@ -330,49 +179,34 @@ function destacarColunaDestino(stepNum) {
   if (!th) return;
 
   const timerAnterior = gsapMotion.timersDestaqueColuna.get(stepNum);
-  if (timerAnterior) timerAnterior.kill();
+  if (timerAnterior) clearTimeout(timerAnterior);
 
   th.classList.add("is-dest-highlight");
-  if (podeAnimar()) {
-    gsap.killTweensOf(th);
-    gsap.fromTo(
-      th,
-      { scale: 0.92 },
-      { scale: 1, duration: 0.34, ease: "back.out(1.8)", clearProps: "transform" }
-    );
-  }
-
-  const timer = gsap.delayedCall(0.95, () => {
+  const timer = setTimeout(() => {
     th.classList.remove("is-dest-highlight");
     gsapMotion.timersDestaqueColuna.delete(stepNum);
-  });
+  }, 650);
   gsapMotion.timersDestaqueColuna.set(stepNum, timer);
 }
 
 function animarAnelChegadaCelula(cell) {
-  if (!cell || !podeAnimar()) return;
-  const inner = cell.querySelector(".cell-stage-inner") || cell;
-  inner.querySelectorAll(".cell-arrival-ring").forEach((el) => {
-    gsap.killTweensOf(el);
-    el.remove();
-  });
+  if (!podeAnimar() || !cell || typeof Element.prototype.animate !== "function") return;
+  const antigo = cell.querySelector(".cell-arrival-ring");
+  if (antigo) antigo.remove();
 
   const ring = document.createElement("span");
   ring.className = "cell-arrival-ring";
   ring.setAttribute("aria-hidden", "true");
-  inner.appendChild(ring);
+  cell.appendChild(ring);
 
-  gsap.fromTo(
-    ring,
-    { scale: 0.72, opacity: 0.95 },
-    {
-      scale: 1.08,
-      opacity: 0,
-      duration: 0.65,
-      ease: "power2.out",
-      onComplete: () => ring.remove(),
-    }
+  const anim = ring.animate(
+    [
+      { transform: "scale(0.84)", opacity: 0.9 },
+      { transform: "scale(1.06)", opacity: 0 },
+    ],
+    { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
   );
+  anim.onfinish = () => ring.remove();
 }
 
 function animarMovimentacoesCarrinhos(movimentos) {
@@ -381,287 +215,80 @@ function animarMovimentacoesCarrinhos(movimentos) {
   movimentos.forEach((mov, idx) => {
     const carEl = gsapMotion.elementosCarrinho.get(mov.proc.num);
     const svgEl = carEl ? carEl.querySelector(".car-svg") : null;
-    const duracaoItem = gsapMotion.calcDuracaoMovimento
-      ? gsapMotion.calcDuracaoMovimento(mov.delta)
-      : 0.38;
-    const atraso = movimentos.length > 1 ? Math.min(idx * 0.035, 0.28) : 0;
+    const atraso = movimentos.length > 1 ? Math.min(idx * 35, 280) : 0;
 
-    // Deslizamento leve e determinístico apenas no SVG interno (nunca altera opacity do carrinho)
-    if (svgEl) {
-      gsap.killTweensOf(svgEl);
-      const direcaoX = mov.delta > 0 ? -24 : 24;
-      const tilt = gsapMotion.clampInclinacao
-        ? gsapMotion.clampInclinacao(mov.delta > 0 ? -3.2 : 3.2)
-        : (mov.delta > 0 ? -3.2 : 3.2);
-
-      gsap.fromTo(
-        svgEl,
-        { x: direcaoX, rotation: tilt, scale: 0.92 },
+    if (svgEl && typeof svgEl.animate === "function") {
+      const deslocX = mov.delta > 0 ? -24 : 24;
+      const rot = mov.delta > 0 ? -3 : 3;
+      svgEl.animate(
+        [
+          { transform: `translateX(${deslocX}px) scale(0.95) rotate(${rot}deg)` },
+          { transform: "translateX(0) scale(1) rotate(0deg)" },
+        ],
         {
-          x: 0,
-          rotation: 0,
-          scale: 1,
-          duration: duracaoItem,
+          duration: 380,
           delay: atraso,
-          ease: "back.out(1.45)",
-          clearProps: "transform",
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         }
       );
     }
 
-    // Destaque na célula e coluna de destino
-    const targetCell = document.getElementById(`cell-${mov.proc.num}-${mov.para}`);
-    gsap.delayedCall(atraso + 0.05, () => {
-      animarAnelChegadaCelula(targetCell);
+    const mapaCelulas = gsapMotion.celulasCache.get(mov.proc.num);
+    const cellDestino = mapaCelulas
+      ? mapaCelulas.get(mov.para)
+      : document.getElementById(`cell-${mov.proc.num}-${mov.para}`);
+    if (cellDestino) {
+      animarAnelChegadaCelula(cellDestino);
       destacarColunaDestino(mov.para);
-    });
+    }
 
-    // Pulso suave na pílula de Etapa Atual
-    const pill = document.querySelector(`#split-bottom-${mov.proc.num} .stage-pill`);
-    if (pill) {
-      gsap.killTweensOf(pill);
-      gsap.fromTo(
-        pill,
-        { scale: 0.88 },
-        {
-          scale: 1,
-          duration: 0.32,
-          delay: atraso + 0.04,
-          ease: "back.out(1.6)",
-          clearProps: "transform",
-        }
+    const splitEl = gsapMotion.splitCache.get(mov.proc.num) || document.getElementById(`split-bottom-${mov.proc.num}`);
+    const pill = splitEl ? splitEl.querySelector(".stage-pill") : null;
+    if (pill && typeof pill.animate === "function") {
+      pill.animate(
+        [
+          { transform: "scale(0.92)", opacity: 0.65 },
+          { transform: "scale(1)", opacity: 1 },
+        ],
+        { duration: 280, delay: atraso, easing: "cubic-bezier(0.34, 1.56, 0.5, 1)" }
       );
     }
 
-    // Garante visibilidade horizontal suave quando apenas 1 carrinho se move
-    if (movimentos.length === 1 && targetCell) {
-      const trackScroll = document.getElementById("trackScroll");
-      if (trackScroll && trackScroll.scrollWidth > trackScroll.clientWidth) {
-        const cellRect = targetCell.getBoundingClientRect();
-        const scrollRect = trackScroll.getBoundingClientRect();
-        if (cellRect.left < scrollRect.left + 280 || cellRect.right > scrollRect.right - 24) {
-          targetCell.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
-        }
-      }
+    if (movimentos.length === 1 && cellDestino) {
+      cellDestino.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
     }
   });
 }
 
-function vincularMicrointeracoesCarrinho(carEl) {
-  const getSvg = () => carEl.querySelector(".car-svg");
-
-  carEl.addEventListener("pointerenter", () => {
-    if (!podeAnimar()) return;
-    const svg = getSvg();
-    if (!svg) return;
-    gsap.to(svg, {
-      y: -3,
-      scale: 1.14,
-      rotation: -1.6,
-      duration: 0.22,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  });
-
-  carEl.addEventListener("pointerleave", () => {
-    if (!podeAnimar()) return;
-    const svg = getSvg();
-    if (!svg) return;
-    gsap.to(svg, {
-      y: 0,
-      scale: 1,
-      rotation: 0,
-      duration: 0.24,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  });
-
-  carEl.addEventListener("pointerdown", () => {
-    if (!podeAnimar()) return;
-    const svg = getSvg();
-    if (!svg) return;
-    gsap.to(svg, {
-      scale: 0.94,
-      y: 0,
-      duration: 0.10,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  });
-
-  carEl.addEventListener("pointerup", () => {
-    if (!podeAnimar()) return;
-    const svg = getSvg();
-    if (!svg) return;
-    gsap.to(svg, {
-      scale: 1.12,
-      y: -3,
-      duration: 0.22,
-      ease: "back.out(2.2)",
-      overwrite: "auto",
-    });
-  });
-}
-
-function registrarMicrointeracoes() {
-  // Delegação eficiente para botões (.btn) — cobre também botões dinâmicos do ISGH
-  document.addEventListener("pointerover", (event) => {
-    if (!podeAnimar()) return;
-    const btn = event.target.closest(".btn");
-    if (!btn || btn.disabled || btn.contains(event.relatedTarget)) return;
-    gsap.to(btn, {
-      y: -1.5,
-      duration: 0.18,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  });
-
-  document.addEventListener("pointerout", (event) => {
-    if (!podeAnimar()) return;
-    const btn = event.target.closest(".btn");
-    if (!btn || btn.contains(event.relatedTarget)) return;
-    gsap.to(btn, {
-      y: 0,
-      scale: 1,
-      duration: 0.20,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  });
-
-  document.addEventListener("pointerdown", (event) => {
-    if (!podeAnimar()) return;
-    const btn = event.target.closest(".btn");
-    if (!btn || btn.disabled) return;
-    gsap.to(btn, {
-      scale: 0.96,
-      y: 0,
-      duration: 0.10,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
-  });
-
-  document.addEventListener("pointerup", (event) => {
-    if (!podeAnimar()) return;
-    const btn = event.target.closest(".btn");
-    if (!btn || btn.disabled) return;
-    gsap.to(btn, {
-      scale: 1,
-      y: -1.5,
-      duration: 0.22,
-      ease: "back.out(2.2)",
-      overwrite: "auto",
-    });
-  });
-}
+function vincularMicrointeracoesCarrinho() {}
+function registrarMicrointeracoes() {}
 
 function animarAbrirModal(modalId) {
   const overlay = document.getElementById(modalId);
   if (!overlay) return;
-
-  const card = overlay.querySelector(".modal-card");
   overlay.classList.add("open");
-
-  if (!podeAnimar() || !card) {
-    if (gsapMotion.ativo) {
-      gsap.set(overlay, { autoAlpha: 1 });
-      if (card) gsap.set(card, { clearProps: "transform,opacity" });
-    }
-    return;
-  }
-
-  const tlAnterior = gsapMotion.tlsModal.get(modalId);
-  if (tlAnterior) tlAnterior.kill();
-  gsap.killTweensOf([overlay, card]);
-
-  const tl = gsap.timeline();
-  tl.fromTo(
-    overlay,
-    { autoAlpha: 0 },
-    { autoAlpha: 1, duration: 0.22, ease: "power2.out" },
-    0
-  ).fromTo(
-    card,
-    { y: 18, scale: 0.94, opacity: 0 },
-    {
-      y: 0,
-      scale: 1,
-      opacity: 1,
-      duration: 0.34,
-      ease: "power3.out",
-      clearProps: "transform",
-    },
-    0.04
-  );
-
-  gsapMotion.tlsModal.set(modalId, tl);
 }
 
 function animarFecharModal(modalId) {
   const overlay = document.getElementById(modalId);
   if (!overlay) return;
-
-  const card = overlay.querySelector(".modal-card");
-  if (!podeAnimar() || !card || !overlay.classList.contains("open")) {
-    overlay.classList.remove("open");
-    if (gsapMotion.ativo) {
-      gsap.set(overlay, { autoAlpha: 0 });
-    }
-    return;
-  }
-
-  const tlAnterior = gsapMotion.tlsModal.get(modalId);
-  if (tlAnterior) tlAnterior.kill();
-  gsap.killTweensOf([overlay, card]);
-
-  const tl = gsap.timeline({
-    onComplete: () => {
-      overlay.classList.remove("open");
-    },
-  });
-
-  tl.to(card, {
-    y: 12,
-    scale: 0.96,
-    opacity: 0,
-    duration: 0.20,
-    ease: "power2.in",
-  }, 0).to(
-    overlay,
-    { autoAlpha: 0, duration: 0.22, ease: "power2.in" },
-    0.02
-  );
-
-  gsapMotion.tlsModal.set(modalId, tl);
+  overlay.classList.remove("open");
 }
 
 function finalizarAnimacoesParaCaptura() {
-  if (!gsapMotion.ativo) return;
-
-  // Completa imediatamente tweens na esteira para evitar carrinhos ou linhas fora do lugar no PNG
   const trackPanel = document.querySelector(".track-panel");
   if (!trackPanel) return;
 
-  if (gsapMotion.tlVarredura) {
-    gsapMotion.tlVarredura.progress(1).kill();
+  if (gsapMotion.timerVarredura) {
+    clearTimeout(gsapMotion.timerVarredura);
+    gsapMotion.timerVarredura = null;
     gsapMotion.varreduraAtiva = false;
   }
 
-  const alvos = trackPanel.querySelectorAll(".f1-car-wrapper, .car-svg, .tr-process, .stage-pill, .th-step-num, .th-unit-tag");
-  gsap.getTweensOf(alvos).forEach((t) => t.progress(1).kill());
-  gsap.set(alvos, { clearProps: "transform,opacity,zIndex,backgroundColor,color" });
-
-  trackPanel.querySelectorAll(".cell-arrival-ring").forEach((el) => {
-    gsap.killTweensOf(el);
-    el.remove();
+  trackPanel.querySelectorAll(".th-step-num.is-sweeping, .th-step-num.is-dest-highlight").forEach((el) => {
+    el.classList.remove("is-sweeping", "is-dest-highlight");
   });
-  trackPanel.querySelectorAll(".th-step-num.is-dest-highlight").forEach((el) => {
-    el.classList.remove("is-dest-highlight");
-  });
+  trackPanel.querySelectorAll(".cell-arrival-ring").forEach((el) => el.remove());
 }
 
 /* ==========================================================================
@@ -694,34 +321,18 @@ function obterUnidadePorEtapa(etapa) {
 
 function mostrarToast(mensagem, tipo = "info") {
   const container = document.getElementById("toastContainer");
+  if (!container) return;
   const toast = document.createElement("div");
   toast.className = `toast ${tipo === "success" ? "is-success" : tipo === "error" ? "is-error" : ""}`;
   toast.textContent = mensagem;
   container.appendChild(toast);
 
-  if (podeAnimar()) {
-    gsap.fromTo(
-      toast,
-      { x: 24, autoAlpha: 0, scale: 0.96 },
-      { x: 0, autoAlpha: 1, scale: 1, duration: 0.30, ease: "power3.out" }
-    );
-    gsap.delayedCall(3.8, () => {
-      if (!toast.isConnected) return;
-      gsap.to(toast, {
-        x: 20,
-        autoAlpha: 0,
-        duration: 0.24,
-        ease: "power2.in",
-        onComplete: () => toast.remove(),
-      });
-    });
-    return;
-  }
-
   setTimeout(() => {
+    if (!toast.isConnected) return;
     toast.style.opacity = "0";
-    toast.style.transition = "opacity 0.25s ease";
-    setTimeout(() => toast.remove(), 260);
+    toast.style.transform = "translateY(8px)";
+    toast.style.transition = "opacity 220ms ease, transform 220ms ease";
+    setTimeout(() => toast.remove(), 240);
   }, 3800);
 }
 
@@ -743,25 +354,33 @@ function obterFirebaseBaseUrl() {
   return String(bruto).trim().replace(/\/+$/, "");
 }
 
+function ehAmbienteLocalBackend() {
+  const h = window.location.hostname;
+  return h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+}
+
 async function verificarSistema() {
   const dot = document.getElementById("statusDot");
   const texto = document.getElementById("statusTexto");
 
-  try {
-    const resp = await fetch("/api/status", { cache: "no-store" });
-    if (resp.ok) {
-      const data = await resp.json();
-      if (data.online) {
-        servidorAtivo = true;
-        nuvemAtiva = false;
-        dot.classList.remove("is-offline");
-        texto.textContent = "Sistema funcionando";
-        await carregarProcessosDoServidor();
-        return;
+  // Evita requisição /api/status (HTTP 404) em hospedagem estática como GitHub Pages
+  if (ehAmbienteLocalBackend()) {
+    try {
+      const resp = await fetch("/api/status", { cache: "no-store" });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data.online) {
+          servidorAtivo = true;
+          nuvemAtiva = false;
+          dot.classList.remove("is-offline");
+          texto.textContent = "Sistema funcionando";
+          await carregarProcessosDoServidor();
+          return;
+        }
       }
+    } catch {
+      // Sem servidor Python local ativo — segue para Firebase ou modo local
     }
-  } catch {
-    // Sem servidor Python no mesmo domínio — tenta sincronização em nuvem (Firebase)
   }
 
   firebaseBaseUrl = obterFirebaseBaseUrl();
@@ -792,12 +411,24 @@ async function verificarSistema() {
 async function carregarEstadoNuvem(semearSeVazio = false) {
   if (!firebaseBaseUrl) return false;
 
-  const resp = await fetch(`${firebaseBaseUrl}/painel/v2.json`, { cache: "no-store" });
-  if (!resp.ok) {
-    throw new Error(`HTTP ${resp.status}`);
+  let dados = null;
+  if (window.__initialDataPromise) {
+    const prom = window.__initialDataPromise;
+    window.__initialDataPromise = null;
+    try {
+      dados = await prom;
+    } catch {
+      dados = null;
+    }
   }
 
-  const dados = await resp.json();
+  if (dados === null) {
+    const resp = await fetch(`${firebaseBaseUrl}/painel/v2.json`, { cache: "no-store" });
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status}`);
+    }
+    dados = await resp.json();
+  }
 
   if (!dados || !dados.processos) {
     if (semearSeVazio) {
@@ -1293,11 +924,11 @@ async function definirConclusaoProcesso(procNum, concluido, nota = "") {
 
 function gerarSvgCarroF1(numero, corPrimaria, corSecundaria) {
   return `
-    <svg class="car-svg" viewBox="0 0 100 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg class="car-svg" width="60" height="29" viewBox="0 0 100 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect x="2" y="4" width="7" height="24" rx="2" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.5"/>
       <path d="M 6 12 L 18 20 L 18 25 L 6 20 Z" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.2"/>
       <rect x="1" y="2" width="14" height="4.5" rx="1.5" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.5"/>
-      <path d="M 12 28 L 22 28 C 26 22, 32 16, 42 16 L 55 18 C 66 22, 78 28, 88 32 L 96 34 L 96 38 L 84 38 C 82 32, 72 32, 70 38 L 32 38 C 30 30, 16 30, 14 38 L 10 38 Z" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.8" />
+      <path d="M 12 28 L 22 28 C 26 22, 32 16, 42 16 L 55 18 C 66 22, 78 28, 88 32 L 96 34 L 96 38 L 84 38 C 82 32, 72 32, 70 38 L 32 38 C 30 30, 16 30, 14 38 L 10 38 Z" fill="${corPrimaria}" stroke="#1c2420" stroke-width="1.8"/>
       <ellipse cx="46" cy="24" rx="13" ry="8.5" fill="#f4f3e7" stroke="#1c2420" stroke-width="1.5"/>
       <text x="46" y="28" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="${String(numero).length > 1 ? "10.5" : "12"}" fill="#18201b" text-anchor="middle">${numero}</text>
       <path d="M 40 16 L 46 8 L 52 16 Z" fill="${corSecundaria}" stroke="#1c2420" stroke-width="1"/>
@@ -1323,6 +954,8 @@ function construirGrade() {
   tbody.innerHTML = "";
   gsapMotion.elementosCarrinho.clear();
   gsapMotion.etapasRenderizadas.clear();
+  gsapMotion.celulasCache.clear();
+  gsapMotion.splitCache.clear();
 
   const visiveis = PROCESSOS.filter(deveExibirNaEsteira);
   configPainel.assinaturaEsteira = obterAssinaturaEsteira();
@@ -1338,14 +971,16 @@ function construirGrade() {
     return;
   }
 
+  const frag = document.createDocumentFragment();
+
   visiveis.forEach((proc) => {
     const tr = document.createElement("tr");
     tr.className = "tr-process";
     tr.id = `row-proc-${proc.num}`;
 
     const cellsTd = COLUNAS_STEPS.map((stepNum) => {
-      const extraClass = stepNum === 4 || stepNum === 17 ? "isgh-manual-cell" : "";
-      return `<td class="td-cell ${extraClass}" id="cell-${proc.num}-${stepNum}"><div class="cell-stage-inner"></div></td>`;
+      const extraClass = stepNum === 4 || stepNum === 17 ? " isgh-manual-cell" : "";
+      return `<td class="td-cell${extraClass}" id="cell-${proc.num}-${stepNum}"></td>`;
     }).join("");
 
     tr.innerHTML = `
@@ -1358,16 +993,35 @@ function construirGrade() {
           </div>
         </div>
       </td>
-      <td class="td-flow-split">
-        <div class="flow-split-wrapper">
-          <div class="flow-split-bottom" id="split-bottom-${proc.num}"></div>
-        </div>
-      </td>
+      <td class="td-flow-split" id="split-bottom-${proc.num}"></td>
       ${cellsTd}
     `;
 
-    tbody.appendChild(tr);
+    const tds = tr.children;
+    gsapMotion.splitCache.set(proc.num, tds[1]);
+    const mapaCelulas = new Map();
+    COLUNAS_STEPS.forEach((stepNum, idx) => {
+      mapaCelulas.set(stepNum, tds[idx + 2]);
+    });
+    gsapMotion.celulasCache.set(proc.num, mapaCelulas);
+
+    frag.appendChild(tr);
   });
+
+  tbody.appendChild(frag);
+  const trackScroll = document.getElementById("trackScroll");
+  if (trackScroll) {
+    trackScroll.classList.add("is-hydrated");
+    // Persiste a altura real da esteira para reservar espaço exato nas próximas visitas (CLS ~ 0)
+    requestAnimationFrame(() => {
+      try {
+        const h = Math.round(trackScroll.offsetHeight);
+        if (h >= 200 && h <= 2400) {
+          localStorage.setItem("sesa_fluxo_track_h", String(h));
+        }
+      } catch (_) {}
+    });
+  }
 }
 
 function obterOuCriarElementoCarrinho(proc) {
@@ -1415,29 +1069,30 @@ function atualizarPosicoesCarrinhos({ animar = true } = {}) {
     }
   });
 
-  // 2. Atualiza trilhas, posiciona os carrinhos reutilizados e badges sem nunca ocultar o elemento
+  // 2. Atualiza trilhas, posiciona os carrinhos reutilizados e badges usando o cache de células
   visiveis.forEach((proc) => {
+    const mapaCelulas = gsapMotion.celulasCache.get(proc.num);
     COLUNAS_STEPS.forEach((stepNum) => {
-      const cell = document.getElementById(`cell-${proc.num}-${stepNum}`);
+      const cell = mapaCelulas ? mapaCelulas.get(stepNum) : document.getElementById(`cell-${proc.num}-${stepNum}`);
       if (!cell) return;
 
       cell.classList.toggle("trail-visited", stepNum < proc.etapaAtual);
       cell.classList.toggle("current-active-cell", stepNum === proc.etapaAtual);
 
-      const inner = cell.querySelector(".cell-stage-inner");
-      if (inner && stepNum !== proc.etapaAtual) {
-        const tagAntiga = inner.querySelector(".isgh-tag");
+      if (stepNum !== proc.etapaAtual) {
+        const tagAntiga = cell.querySelector(".isgh-tag");
         if (tagAntiga) tagAntiga.remove();
       }
     });
 
-    const targetCell = document.getElementById(`cell-${proc.num}-${proc.etapaAtual}`);
+    const targetCell = mapaCelulas
+      ? mapaCelulas.get(proc.etapaAtual)
+      : document.getElementById(`cell-${proc.num}-${proc.etapaAtual}`);
     if (targetCell) {
-      const targetInner = targetCell.querySelector(".cell-stage-inner") || targetCell;
       const car = obterOuCriarElementoCarrinho(proc);
 
-      if (car.parentElement !== targetInner) {
-        targetInner.appendChild(car);
+      if (car.parentElement !== targetCell) {
+        targetCell.appendChild(car);
       }
 
       // Garante que o carrinho nunca fique preso com opacity/visibility/transform inline
@@ -1445,24 +1100,24 @@ function atualizarPosicoesCarrinhos({ animar = true } = {}) {
       car.style.visibility = "";
       car.style.transform = "";
 
-      const tagExistente = targetInner.querySelector(".isgh-tag");
+      const tagExistente = targetCell.querySelector(".isgh-tag");
       if (proc.etapaAtual === 17) {
         if (!tagExistente) {
           const tag = document.createElement("div");
           tag.className = "isgh-tag";
           tag.textContent = "No ISGH";
-          targetInner.appendChild(tag);
+          targetCell.appendChild(tag);
         }
       } else if (tagExistente) {
         tagExistente.remove();
       }
     }
 
-    const splitBottom = document.getElementById(`split-bottom-${proc.num}`);
+    const splitBottom = gsapMotion.splitCache.get(proc.num) || document.getElementById(`split-bottom-${proc.num}`);
     if (splitBottom) {
       const corClass = ETAPAS_INFO[proc.etapaAtual]?.corClass || "";
       const unidadeCurta = proc.unidadeAtual.replace("SESA/", "");
-      splitBottom.innerHTML = `<span class="stage-pill ${corClass}">Etapa ${proc.etapaAtual}:<br>${escaparHtml(unidadeCurta)}</span>`;
+      splitBottom.innerHTML = `<span class="stage-pill ${corClass}">Etapa ${proc.etapaAtual}:\n${escaparHtml(unidadeCurta)}</span>`;
     }
 
     gsapMotion.etapasRenderizadas.set(proc.num, proc.etapaAtual);
@@ -1491,9 +1146,11 @@ function construirCardsSituacao(movidosSet = null) {
         Nenhum processo em andamento no momento.
       </div>
     `;
-    atualizarKpisHero();
     return;
   }
+
+  const frag = document.createDocumentFragment();
+  const cardsMovidos = [];
 
   ativos.forEach((proc) => {
     const isIsgh = proc.etapaAtual === 4 || proc.etapaAtual === 17;
@@ -1537,16 +1194,8 @@ function construirCardsSituacao(movidosSet = null) {
       ? "Em análise para o ISGH"
       : `Setor em análise: ${proc.unidadeAtual}`;
 
-    const spectrumBarsHtml = COLUNAS_STEPS.map((stepNum) => {
-      const filled = stepNum <= proc.etapaAtual;
-      const isCurrent = stepNum === proc.etapaAtual;
-      const cls = isCurrent
-        ? "status-spectrum-bar is-filled is-current"
-        : filled
-          ? "status-spectrum-bar is-filled"
-          : "status-spectrum-bar";
-      return `<span class="${cls}" style="--bar-color: ${isIsgh ? "var(--sesa-cyan)" : proc.corBox};"></span>`;
-    }).join("");
+    const fillPct = (progressoRatio * 100).toFixed(2);
+    const barColor = isIsgh ? "var(--sesa-cyan)" : proc.corBox;
 
     const card = document.createElement("article");
     card.className = cardClass;
@@ -1566,7 +1215,7 @@ function construirCardsSituacao(movidosSet = null) {
         </div>
         <div class="status-card-progress-row" role="meter" aria-valuemin="1" aria-valuemax="${COLUNAS_STEPS.length}" aria-valuenow="${proc.etapaAtual}" aria-label="Andamento do processo: ${percentual}%">
           <div class="status-spectrum-track" aria-hidden="true">
-            ${spectrumBarsHtml}
+            <div class="status-spectrum-bars" style="--bar-color: ${barColor}; --bar-fill-pct: ${fillPct}%;"></div>
           </div>
           <span class="status-card-progress-pct">↗ ${percentual}%</span>
         </div>
@@ -1583,27 +1232,23 @@ function construirCardsSituacao(movidosSet = null) {
       </div>
     `;
 
-    container.appendChild(card);
-
-    if (foiMovido && podeAnimar()) {
-      gsap.fromTo(
-        card,
-        { scale: 0.985 },
-        { scale: 1, duration: 0.34, ease: "back.out(1.4)", clearProps: "transform" }
-      );
-      const currentBar = card.querySelector(".status-spectrum-bar.is-current");
-      if (currentBar) {
-        gsap.fromTo(
-          currentBar,
-          { scaleY: 0.4, opacity: 0.4 },
-          { scaleY: 1, opacity: 1, duration: 0.42, ease: "back.out(1.8)", clearProps: "transform,opacity" }
-        );
-      }
-      gsap.delayedCall(1.1, () => card.classList.remove("is-just-moved"));
-    }
+    frag.appendChild(card);
+    if (foiMovido) cardsMovidos.push(card);
   });
 
-  atualizarKpisHero();
+  container.appendChild(frag);
+
+  if (cardsMovidos.length > 0 && podeAnimar()) {
+    cardsMovidos.forEach((card) => {
+      if (typeof card.animate === "function") {
+        card.animate(
+          [{ transform: "scale(0.985)" }, { transform: "scale(1)" }],
+          { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+      }
+      setTimeout(() => card.classList.remove("is-just-moved"), 1100);
+    });
+  }
 }
 
 function construirSecaoConcluidos() {
@@ -1659,31 +1304,6 @@ function construirSecaoConcluidos() {
     .join("");
 }
 
-function atualizarKpisHero() {
-  const totalEl = document.getElementById("kpiTotal");
-  const compEl = document.getElementById("kpiCompleted");
-  const isghEl = document.getElementById("kpiIsgh");
-  const warnEl = document.getElementById("kpiWarning");
-  const critEl = document.getElementById("kpiCritical");
-
-  const ativos = PROCESSOS.filter((p) => !p.concluido);
-  const concluidos = PROCESSOS.filter((p) => p.concluido);
-
-  if (totalEl) totalEl.textContent = String(PROCESSOS.length);
-  if (compEl) compEl.textContent = String(concluidos.length);
-  if (isghEl) {
-    isghEl.textContent = String(
-      ativos.filter((p) => p.etapaAtual === 4 || p.etapaAtual === 17).length
-    );
-  }
-  if (warnEl) {
-    warnEl.textContent = String(ativos.filter((p) => p.statusNivel === "warning").length);
-  }
-  if (critEl) {
-    critEl.textContent = String(ativos.filter((p) => p.statusNivel === "critical").length);
-  }
-}
-
 function renderizarTudo({ animarCarrinhos = true } = {}) {
   const novaAssinatura = obterAssinaturaEsteira();
   if (novaAssinatura !== configPainel.assinaturaEsteira) {
@@ -1693,7 +1313,6 @@ function renderizarTudo({ animarCarrinhos = true } = {}) {
   const movidosSet = movimentos.length > 0 ? new Set(movimentos.map((m) => m.proc.num)) : null;
   construirSecaoConcluidos();
   construirCardsSituacao(movidosSet);
-  atualizarKpisHero();
   atualizarControleRapido();
 }
 
@@ -1703,9 +1322,6 @@ function renderizarTudo({ animarCarrinhos = true } = {}) {
 
 function abrirControleRapido(procNum) {
   const bar = document.getElementById("carQuickBar");
-  const jaEstavaAberto = Boolean(bar && bar.classList.contains("open"));
-  const trocouCarrinho = carrinhoControleRapido !== procNum;
-
   carrinhoControleRapido = procNum;
   atualizarControleRapido();
   sincronizarSelecaoCarrinho();
@@ -1713,46 +1329,6 @@ function abrirControleRapido(procNum) {
   if (!bar) return;
   bar.classList.add("open");
   bar.setAttribute("aria-hidden", "false");
-
-  if (!podeAnimar()) {
-    if (gsapMotion.ativo) gsap.set(bar, { autoAlpha: 1, y: 0, scale: 1 });
-    return;
-  }
-
-  if (gsapMotion.tlQuickBar) gsapMotion.tlQuickBar.kill();
-
-  if (!jaEstavaAberto) {
-    const botoes = bar.querySelectorAll(".car-quick-actions .btn");
-    gsap.killTweensOf([bar, ...botoes]);
-    const tl = gsap.timeline();
-    tl.fromTo(
-      bar,
-      { y: 24, scale: 0.94, autoAlpha: 0 },
-      { y: 0, scale: 1, autoAlpha: 1, duration: 0.34, ease: "back.out(1.35)" },
-      0
-    ).fromTo(
-      botoes,
-      { y: 8, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.24,
-        stagger: 0.04,
-        ease: "power2.out",
-        clearProps: "transform,opacity",
-      },
-      0.08
-    );
-    gsapMotion.tlQuickBar = tl;
-  } else if (trocouCarrinho) {
-    const badge = document.getElementById("quickCarNum");
-    const stage = document.getElementById("quickCarStage");
-    gsap.fromTo(
-      [badge, stage],
-      { scale: 0.9, opacity: 0.6 },
-      { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.8)", clearProps: "transform,opacity" }
-    );
-  }
 }
 
 function atualizarControleRapido() {
@@ -1762,23 +1338,13 @@ function atualizarControleRapido() {
 
   const numEl = document.getElementById("quickCarNum");
   const stageEl = document.getElementById("quickCarStage");
-  const etapaAnteriorTexto = stageEl.textContent;
 
   numEl.textContent = proc.num;
   numEl.style.backgroundColor = proc.corBox;
 
   document.getElementById("quickCarTitle").textContent = proc.titulo;
   const nomeEtapa = ETAPAS_INFO[proc.etapaAtual]?.nome || `Etapa ${proc.etapaAtual}`;
-  const novoTextoEtapa = `Atual: ${nomeEtapa}`;
-  stageEl.textContent = novoTextoEtapa;
-
-  if (podeAnimar() && etapaAnteriorTexto && etapaAnteriorTexto !== novoTextoEtapa) {
-    gsap.fromTo(
-      stageEl,
-      { x: -6, opacity: 0.45 },
-      { x: 0, opacity: 1, duration: 0.24, ease: "power2.out", clearProps: "transform,opacity" }
-    );
-  }
+  stageEl.textContent = `Atual: ${nomeEtapa}`;
 
   const idx = COLUNAS_STEPS.indexOf(proc.etapaAtual);
   const btnRet = document.getElementById("btnQuickRetornar");
@@ -1814,27 +1380,8 @@ function fecharControleRapido() {
 
   const bar = document.getElementById("carQuickBar");
   if (!bar) return;
-
+  bar.classList.remove("open");
   bar.setAttribute("aria-hidden", "true");
-
-  if (!podeAnimar() || !bar.classList.contains("open")) {
-    bar.classList.remove("open");
-    if (gsapMotion.ativo) gsap.set(bar, { autoAlpha: 0 });
-    return;
-  }
-
-  if (gsapMotion.tlQuickBar) gsapMotion.tlQuickBar.kill();
-  gsap.killTweensOf(bar);
-  gsapMotion.tlQuickBar = gsap.to(bar, {
-    y: 16,
-    scale: 0.96,
-    autoAlpha: 0,
-    duration: 0.20,
-    ease: "power2.in",
-    onComplete: () => {
-      bar.classList.remove("open");
-    },
-  });
 }
 
 async function moverPassoRapido(direcao) {
@@ -1877,11 +1424,6 @@ function fecharTodosCustomSelects(excetoId = null) {
   document.querySelectorAll(".cselect.is-open").forEach((el) => {
     if (excetoId && el.id === excetoId) return;
     el.classList.remove("is-open");
-    const menu = el.querySelector(".cselect-menu");
-    if (menu && gsapMotion.ativo) {
-      gsap.killTweensOf(menu);
-      gsap.set(menu, { clearProps: "transform,opacity,visibility" });
-    }
     const trigger = el.querySelector(".cselect-trigger");
     if (trigger) trigger.setAttribute("aria-expanded", "false");
   });
@@ -1898,23 +1440,11 @@ function toggleCustomSelect(id) {
   const trigger = root.querySelector(".cselect-trigger");
   if (trigger) trigger.setAttribute("aria-expanded", String(vaiAbrir));
 
-  const menu = root.querySelector(".cselect-menu");
   if (vaiAbrir) {
-    if (menu && podeAnimar()) {
-      gsap.killTweensOf(menu);
-      gsap.fromTo(
-        menu,
-        { y: -8, scale: 0.97, autoAlpha: 0 },
-        { y: 0, scale: 1, autoAlpha: 1, duration: 0.22, ease: "power2.out" }
-      );
-    }
     const selecionado = root.querySelector(".cselect-option.is-selected");
     if (selecionado) {
       selecionado.scrollIntoView({ block: "nearest" });
     }
-  } else if (menu && gsapMotion.ativo) {
-    gsap.killTweensOf(menu);
-    gsap.set(menu, { clearProps: "transform,opacity,visibility" });
   }
 }
 
@@ -2230,21 +1760,6 @@ async function abrirHistoricoModal() {
       `;
     })
     .join("");
-
-  if (podeAnimar()) {
-    // Limita o stagger às primeiras 20 linhas visíveis para manter 60fps em históricos longos
-    const linhasVisiveis = gsap.utils.toArray("tr", tbody).slice(0, 20);
-    if (linhasVisiveis.length > 0) {
-      gsap.from(linhasVisiveis, {
-        x: -10,
-        opacity: 0,
-        duration: 0.28,
-        stagger: 0.025,
-        ease: "power2.out",
-        clearProps: "transform,opacity",
-      });
-    }
-  }
 }
 
 function fecharHistoricoModal() {
@@ -2710,8 +2225,45 @@ async function atualizarViaSuite() {
 }
 
 /* ==========================================================================
-   Exportação: Baixar Imagem do Painel
+   Exportação: Baixar Imagem do Painel (Lazy-Loading de html2canvas)
    ========================================================================== */
+
+let promessaHtml2Canvas = null;
+
+function carregarHtml2Canvas() {
+  if (typeof window.html2canvas === "function") {
+    return Promise.resolve(window.html2canvas);
+  }
+  if (promessaHtml2Canvas) return promessaHtml2Canvas;
+
+  const injetar = (src) =>
+    new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () =>
+        typeof window.html2canvas === "function"
+          ? resolve(window.html2canvas)
+          : reject(new Error("html2canvas indisponível após carregamento."));
+      s.onerror = () => {
+        s.remove();
+        reject(new Error(`Falha ao carregar ${src}`));
+      };
+      document.head.appendChild(s);
+    });
+
+  // Carrega da CDN jsDelivr (cache longo) com fallback automático para a cópia local
+  promessaHtml2Canvas = injetar(
+    "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
+  )
+    .catch(() => injetar("./html2canvas.min.js"))
+    .catch((err) => {
+      promessaHtml2Canvas = null;
+      throw err;
+    });
+
+  return promessaHtml2Canvas;
+}
 
 async function baixarImagemPainel() {
   const btn = document.getElementById("btnBaixarImagem");
@@ -2723,11 +2275,6 @@ async function baixarImagemPainel() {
 
   if (!alvo) {
     mostrarToast("Painel dos carrinhos não encontrado.", "error");
-    return;
-  }
-
-  if (typeof html2canvas !== "function") {
-    mostrarToast("Aguarde a biblioteca de imagem carregar...", "info");
     return;
   }
 
@@ -2743,6 +2290,7 @@ async function baixarImagemPainel() {
   const scrollTopAnterior = trackScroll ? trackScroll.scrollTop : 0;
 
   try {
+    const h2c = await carregarHtml2Canvas();
     finalizarAnimacoesParaCaptura();
     if (trackScroll) {
       trackScroll.scrollLeft = 0;
@@ -2751,7 +2299,7 @@ async function baixarImagemPainel() {
     if (painel) painel.classList.add("is-capturing");
     document.body.classList.add("is-capturing-page");
 
-    const canvas = await html2canvas(alvo, {
+    const canvas = await h2c(alvo, {
       scale: 2,
       backgroundColor: document.documentElement.classList.contains("dark") ? "#353835" : "#dfdece",
       useCORS: true,
@@ -3066,15 +2614,49 @@ function inicializarTema() {
 function inicializarRelogioOhako() {
   const el = document.getElementById("ohakoLiveClock");
   if (!el) return;
+
+  let visivel = true;
+  let timerId = null;
+
   const tick = () => {
+    if (!visivel || document.hidden) return;
     el.textContent = new Date().toLocaleTimeString("pt-BR", {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
     });
   };
-  tick();
-  setInterval(tick, 1000);
+
+  const iniciar = () => {
+    tick();
+    if (!timerId) timerId = setInterval(tick, 1000);
+  };
+
+  const pausar = () => {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  };
+
+  if (typeof IntersectionObserver === "function") {
+    const io = new IntersectionObserver(
+      (entries) => {
+        visivel = Boolean(entries[0] && entries[0].isIntersecting);
+        if (visivel && !document.hidden) iniciar();
+        else pausar();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(el);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pausar();
+    else if (visivel) iniciar();
+  });
+
+  iniciar();
 }
 
 /* ==========================================================================
@@ -3124,16 +2706,33 @@ document.addEventListener("DOMContentLoaded", () => {
   inicializarMotorAnimacao();
   inicializarBotoesClipPath();
   inicializarRelogioOhako();
-  construirGrade();
-  renderizarTudo({ animarCarrinhos: false });
-  executarIntroTimeline();
   registrarMicrointeracoes();
-  verificarSistema();
 
-  // Ativa moldura neon da viewport e inversão do bloco do logo pós-intro (OHAKO)
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      document.documentElement.classList.add("ohako-ready");
-    }, 180);
+  // Evita CLS: aguarda a primeira carga real (nuvem/servidor) antes de montar a grade inicial,
+  // mantendo a reserva de altura em .track-scroll; se demorar ou falhar, renderiza fallback local.
+  const aguardaDadosIniciais = Boolean(window.__initialDataPromise || ehAmbienteLocalBackend());
+  if (!aguardaDadosIniciais) {
+    construirGrade();
+    renderizarTudo({ animarCarrinhos: false });
+    executarIntroTimeline();
+  }
+
+  verificarSistema().finally(() => {
+    if (!configPainel.assinaturaEsteira) {
+      construirGrade();
+      renderizarTudo({ animarCarrinhos: false });
+    }
+    if (aguardaDadosIniciais) {
+      executarIntroTimeline();
+    }
   });
+
+  document.documentElement.classList.add("ohako-ready");
+
+  // Registra Service Worker leve após o carregamento completo para cache de ativos no GitHub Pages
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || ehAmbienteLocalBackend())) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 });

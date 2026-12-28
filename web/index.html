@@ -7,98 +7,137 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ebeada' stroke='%2326a737' stroke-width='2'/%3E%3Crect x='6' y='12' width='20' height='8' rx='4' fill='%2326a737'/%3E%3Ccircle cx='11' cy='21' r='3' fill='%23f59c00'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%234ec6e0'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261221-sesa-10">
-  <link rel="stylesheet" href="./styles.css?v=20261221-sesa-10">
+  <link rel="preconnect" href="https://gen-lang-client-0013358261-default-rtdb.firebaseio.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+  <style>
+    /* CSS Crítico Above-the-Fold (evita FOUC, bloqueio de pintura e CLS inicial) */
+    @font-face{font-family:"Plus Jakarta Fallback";src:local("Segoe UI"),local("Arial");ascent-override:98.1%;descent-override:20.9%;line-gap-override:0%;size-adjust:100.5%}
+    :root{--brand:#26a737;--home-bg:#d5cfbe;--foreground:#171c18;--muted:#4b5249;--kpi-bg:#ebeada;--pill-bg:#e4e1d1;--pill-border:rgba(24,30,25,.18);--btn-neutral-bg:#ebeada;--btn-neutral-border:rgba(24,30,25,.18);--border:rgba(24,30,25,.14);--cta-fg:#07160d;--fw:0px;--fr:0px;--font-sans:"Plus Jakarta Sans","Plus Jakarta Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+    html.dark{--home-bg:#2b2d2b;--foreground:#f2f4f2;--muted:#bcc2bc;--kpi-bg:#353835;--pill-bg:#363936;--pill-border:#4d524d;--btn-neutral-bg:#373a37;--btn-neutral-border:#4e534e;--border:#4a4e4a}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{background-color:var(--home-bg);color:var(--foreground);font-family:var(--font-sans);line-height:1.5;min-height:100dvh;overflow-x:clip}
+    .ohako-container{width:100%;max-width:1840px;margin:0 auto;padding-inline:24px}
+    .ohako-nav{position:sticky;top:0;z-index:50;background-color:var(--home-bg);border-bottom:1px solid var(--border);padding:12px 0}
+    .ohako-nav-inner{width:100%;max-width:1840px;margin:0 auto;padding-inline:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .pill-label{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:9999px;font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--pill-border);background:var(--pill-bg);color:var(--foreground);white-space:nowrap}
+    .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 14px;border-radius:8px;font-family:var(--font-sans);font-size:.82rem;font-weight:700;white-space:nowrap;border:1px solid var(--btn-neutral-border);background:var(--btn-neutral-bg);color:var(--foreground)}
+    .btn-primary{background:var(--brand);color:var(--cta-fg);border-color:var(--brand)}
+    @media(min-width:640px){.ohako-nav .pill-label,.ohako-nav .btn{height:40px}}
+    .ohako-hero{background-color:var(--home-bg);padding:20px 0 28px}
+    .page-title{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(1.9rem,4.1vw,3.6rem);font-weight:800;line-height:.92;letter-spacing:-.045em;color:var(--foreground)}
+    .title-chip{display:inline-block;padding:6px 12px 4px 0}
+    .title-chip.is-brand{background-color:var(--brand);color:var(--cta-fg);padding:6px 14px 5px;border-radius:6px;margin-top:2px}
+    .track-scroll{min-height:var(--track-min-h,712px)}
+    .track-scroll.is-hydrated{min-height:0}
+    #syncTime{min-width:248px;justify-content:center}
+    #statusSistema{min-width:186px}
+    .modal-overlay{display:none}
+    .modal-overlay.open{display:flex}
+  </style>
+  <link rel="preload" href="./tokens.css?v=20261228-perf-6" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="./styles.css?v=20261228-perf-6" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="./tokens.css?v=20261228-perf-6">
+    <link rel="stylesheet" href="./styles.css?v=20261228-perf-6">
+  </noscript>
   <script>
     try {
       if (localStorage.getItem("sesa_fluxo_tema") === "dark") {
         document.documentElement.classList.add("dark");
       }
+      var savedH = parseInt(localStorage.getItem("sesa_fluxo_track_h"), 10);
+      if (savedH >= 200 && savedH <= 2400) {
+        document.documentElement.style.setProperty("--track-min-h", savedH + "px");
+      }
     } catch (_) {}
+    // Pré-busca antecipada do v2.json em paralelo ao download de CSS/JS (somente fora de localhost)
+    (function () {
+      var h = location.hostname;
+      var ehLocal = h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+      if (!ehLocal && typeof fetch === "function") {
+        var url = "https://gen-lang-client-0013358261-default-rtdb.firebaseio.com/painel/v2.json";
+        window.__initialDataPromise = fetch(url, { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      }
+    })();
   </script>
 </head>
 <body>
 
-  <!-- MOLDURA NEON FIXA DA VIEWPORT (ASSINATURA OHAKO) -->
-  <div class="ohako-viewport-frame" aria-hidden="true"></div>
-
-  <!-- NAVBAR STICKY OHAKO (POINTER-EVENTS SELETIVOS) -->
-  <nav class="ohako-nav" aria-label="Ações principais do painel">
-    <div class="ohako-logo-group" data-logo-group="true">
-      <span class="ohako-logo-block" data-logo-block="true" aria-hidden="true"></span>
-      <a class="ohako-logo-link" href="#topo" aria-label="Fluxo de Processos da COCGE — SESA/CE">
-        <span class="ohako-logo-wordmark">COCGE</span>
-        <span class="ohako-logo-sub">SESA/CE • FLOW</span>
-      </a>
-    </div>
-
-    <div class="header-actions" data-cta="" data-header-controls="true">
-      <button type="button" id="btnBaixarImagem" class="btn btn-dark ohako-clip-btn" onclick="baixarImagemPainel()" title="Baixar imagem da esteira dos carrinhos">
-        <span class="btn-layer">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <span id="labelBaixarImagem">Baixar Imagem</span>
+  <!-- BARRA SUPERIOR FIXA: STATUS À ESQUERDA E AÇÕES À DIREITA NA MESMA ALTURA -->
+  <nav class="ohako-nav" aria-label="Status e ações principais do painel">
+    <div class="ohako-nav-inner">
+      <div class="brand-pills">
+        <span class="pill-label">SESA / CE</span>
+        <span class="pill-label is-status" id="statusSistema">
+          <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+          <span id="statusTexto">Verificando sistema...</span>
         </span>
-      </button>
+        <span class="pill-label is-mono" id="syncTime">Última atualização: --</span>
+      </div>
 
-      <button type="button" class="btn btn-dark ohako-clip-btn" onclick="abrirHistoricoModal()">
-        <span class="btn-layer">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span>Histórico</span>
-        </span>
-      </button>
-
-      <button
-        type="button"
-        id="btnConfigPainel"
-        class="btn btn-dark ohako-clip-btn"
-        onclick="abrirConfigModal()"
-        title="Configurações: Tema Escuro/Claro, Movimentar e Processos Concluídos"
-      >
-        <span class="btn-layer">
-          <svg class="icon-gear" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
-          </svg>
-          <span>Configurações</span>
-        </span>
-      </button>
-
-      <button type="button" id="btnAtualizarSuite" class="btn btn-primary ohako-clip-btn" onclick="atualizarViaSuite()">
-        <span class="btn-layer">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-          </svg>
-          <span id="labelAtualizar">Consultar SUITE</span>
-          <span class="btn-cta-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square">
-              <path d="M7 17L17 7M8 7h9v9"/>
+      <div class="header-actions" data-cta="" data-header-controls="true">
+        <button type="button" id="btnBaixarImagem" class="btn btn-dark ohako-clip-btn" onclick="baixarImagemPainel()" title="Baixar imagem da esteira dos carrinhos">
+          <span class="btn-layer">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
+            <span id="labelBaixarImagem">Baixar Imagem</span>
           </span>
-        </span>
-      </button>
+        </button>
+
+        <button type="button" class="btn btn-dark ohako-clip-btn" onclick="abrirHistoricoModal()">
+          <span class="btn-layer">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Histórico</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="btnConfigPainel"
+          class="btn btn-dark ohako-clip-btn"
+          onclick="abrirConfigModal()"
+          title="Configurações: Tema Escuro/Claro, Movimentar e Processos Concluídos"
+        >
+          <span class="btn-layer">
+            <svg class="icon-gear" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+            </svg>
+            <span>Configurações</span>
+          </span>
+        </button>
+
+        <button type="button" id="btnAtualizarSuite" class="btn btn-primary ohako-clip-btn" onclick="atualizarViaSuite()">
+          <span class="btn-layer">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span id="labelAtualizar">Consultar SUITE</span>
+            <span class="btn-cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square">
+                <path d="M7 17L17 7M8 7h9v9"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
     </div>
   </nav>
 
   <main class="ohako-main" id="topo">
 
-    <!-- FAIXA HERO EDITORIAL CLARA (#ffffff) -->
+    <!-- FAIXA HERO EDITORIAL -->
     <header class="top-header ohako-hero">
       <div class="ohako-container ohako-hero-inner">
         <div class="brand-block">
-          <div class="brand-pills">
-            <span class="pill-label">SESA / CE</span>
-            <span class="pill-label is-status" id="statusSistema">
-              <span class="status-dot" id="statusDot" aria-hidden="true"></span>
-              <span id="statusTexto">Verificando sistema...</span>
-            </span>
-            <span class="pill-label is-mono" id="syncTime">Última atualização: --</span>
-          </div>
-
           <h1 class="page-title title-boing">
             <span class="title-chip">FLUXO DE PROCESSOS</span>
             <span class="title-chip is-brand">DA COCGE</span>
@@ -107,30 +146,6 @@
           <p class="page-subtitle">
             Acompanhamento operacional dos termos aditivos de prorrogação, aporte e supressão contratual na esteira de 21 etapas.
           </p>
-        </div>
-
-        <!-- TELEMETRIA COMPACTA DOS 5 EIXOS DE STATUS -->
-        <div class="ohako-kpi-strip" aria-label="Resumo quantitativo da esteira">
-          <div class="ohako-kpi" style="--kpi-accent: var(--q-cyber); --kpi-num-color: var(--kpi-brand-text);">
-            <span class="ohako-kpi-label">PROCESSOS</span>
-            <strong class="ohako-kpi-val" id="kpiTotal">17</strong>
-          </div>
-          <div class="ohako-kpi" style="--kpi-accent: var(--sesa-emerald); --kpi-num-color: var(--kpi-brand-text);">
-            <span class="ohako-kpi-label">CONCLUÍDOS</span>
-            <strong class="ohako-kpi-val" id="kpiCompleted">--</strong>
-          </div>
-          <div class="ohako-kpi" style="--kpi-accent: var(--q-chill); --kpi-num-color: var(--kpi-isgh-text);">
-            <span class="ohako-kpi-label">NO ISGH</span>
-            <strong class="ohako-kpi-val" id="kpiIsgh">--</strong>
-          </div>
-          <div class="ohako-kpi" style="--kpi-accent: var(--q-organic); --kpi-num-color: var(--kpi-warning-text);">
-            <span class="ohako-kpi-label">ATENÇÃO</span>
-            <strong class="ohako-kpi-val" id="kpiWarning">--</strong>
-          </div>
-          <div class="ohako-kpi" style="--kpi-accent: var(--state-error); --kpi-num-color: var(--kpi-error-text);">
-            <span class="ohako-kpi-label">CRÍTICOS</span>
-            <strong class="ohako-kpi-val" id="kpiCritical">--</strong>
-          </div>
         </div>
       </div>
     </header>
@@ -530,9 +545,7 @@
   <!-- TOASTS -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="./html2canvas.min.js"></script>
-  <script src="./config.js?v=20261213-1"></script>
-  <script src="./app.js?v=20261221-sesa-10"></script>
+  <script src="./config.js?v=20261228-perf-6" defer></script>
+  <script src="./app.js?v=20261228-perf-6" defer></script>
 </body>
 </html>
